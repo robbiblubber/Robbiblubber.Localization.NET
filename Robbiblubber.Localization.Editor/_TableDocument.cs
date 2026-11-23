@@ -34,7 +34,7 @@ internal sealed class _TableDocument: _EditorDocument
 	// private members                                                                                                  //
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/// <summary>Table as it was loaded or saved.</summary>
-	private byte[] _Saved;
+	private byte[]? _Saved;
 
 
 
@@ -44,6 +44,14 @@ internal sealed class _TableDocument: _EditorDocument
 	/// <summary>Creates a new, empty document.</summary>
 	public _TableDocument(): this(new LanguageTable() { Version = "1.0" }, null)
 	{}
+
+
+	/// <summary>Creates a new, unsaved document from an in-memory table.</summary>
+	/// <param name="table">Table to edit.</param>
+	internal _TableDocument(LanguageTable table): this(table, null)
+	{
+		_Saved = null;
+	}
 
 
 	/// <summary>Creates a new instance of this class.</summary>
@@ -257,6 +265,13 @@ internal sealed class _TableDocument: _EditorDocument
 	} = [];
 
 
+	/// <summary>Gets if at least one row has a symbol.</summary>
+	public bool HasSymbols
+	{
+		get { return Rows.Any(m => !string.IsNullOrWhiteSpace(m.Symbol)); }
+	}
+
+
 	/// <summary>Gets the number of entries, without empty rows.</summary>
 	public int EntryCount
 	{
@@ -358,7 +373,7 @@ internal sealed class _TableDocument: _EditorDocument
 	/// <inheritdoc/>
 	public override bool IsDirty
 	{
-		get { return !_Serialize(ToTable()).AsSpan().SequenceEqual(_Saved); }
+		get { return _Saved == null || !_Serialize(ToTable()).AsSpan().SequenceEqual(_Saved); }
 	}
 
 

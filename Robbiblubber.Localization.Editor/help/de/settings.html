@@ -33,6 +33,8 @@
 <p class="lead"><span class="menu">Extras › Einstellungen...</span> (<kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) öffnet die
 Einstellungen des Editors.</p>
 
+<p><a href="#ai">KI-Unterstützung</a></p>
+
 <h2>Sprache des Editors</h2>
 
 <p>Wählen Sie unter <span class="ui">Umgebung › Sprachen</span> die <span class="ui">Sprache der Benutzeroberfläche</span>. Alle
@@ -90,17 +92,74 @@ Themes werden sofort gespeichert, auch wenn Sie die Einstellungen danach mit <sp
 	Anwendung merkt sich ihr eigenes gewähltes Theme.</p>
 </div>
 
+<h2 id="ai">KI-Unterstützung</h2>
+
+<p>Öffnen Sie den Reiter <span class="ui">KI-Unterstützung</span> und wählen Sie
+<span class="ui">KI-Integration aktivieren</span>. Wählen Sie anschließend, wo die Modelleinstellungen gespeichert werden
+sollen, und klicken Sie auf <span class="ui">Konfigurieren …</span>, um einen Anbieter und ein Modell auszuwählen.</p>
+
+<ul>
+	<li><span class="ui">Globale KI-Einstellungen verwenden</span> — Liest und speichert die gemeinsamen
+		Modelleinstellungen für kompatible Anwendungen von robbiblubber.org in Ihrem Windows-Konto. Ohne Häkchen verwendet
+		der Editor seine eigene Einstellungsdatei.</li>
+	<li><span class="ui">Mit Kennwort schützen</span> — Zeigt an, ob die gewählte Einstellungsdatei verschlüsselt ist.
+		Setzen Sie das Häkchen, um die Datei beim Speichern zu verschlüsseln. Der Editor fragt nach dem Kennwort, sobald er
+		eine geschützte Datei lesen muss, etwa beim Öffnen der Modelleinstellungen oder beim Generieren einer Tabelle.</li>
+</ul>
+
+<p>Auch ohne Dateikennwort schützt Windows den gespeicherten API-Key über Ihr Benutzerkonto.</p>
+
+<p>Beim ersten Gebrauch wählt der Editor die gemeinsamen Modelleinstellungen, wenn diese bereits vorhanden sind und der Editor noch keine eigenen Modelleinstellungen hat.</p>
+
+<p>Mit <span class="ui">OK</span> im Modelldialog kehren Sie zu den Einstellungen zurück. Erst <span class="ui">OK</span> in
+den Einstellungen übernimmt Ihre Auswahl und schreibt Änderungen in die gewählte Datei. Mit <span class="ui">Abbrechen</span>
+in den Einstellungen verwerfen Sie die noch offenen KI-Einstellungen. Wenn Sie die KI-Integration ausschalten, stehen die
+gespeicherten Modelleinstellungen später wieder zur Verfügung.</p>
+
+<h3>Anbieter auswählen</h3>
+
+<ul>
+	<li><span class="ui">Ollama</span> — Für eine lokale Installation verwenden Sie als Basisadresse
+		<code>http://127.0.0.1:11434/</code> (oder Ihren lokalen Port). Wählen Sie ein installiertes Modell oder eines zum Download
+		aus. Sie können auch den Modellnamen mit optionalem Tag eingeben. Beim Speichern einer neuen Konfiguration wird lokales
+		Ollama bei Bedarf gestartet oder installiert. Das gewählte Modell wird heruntergeladen, falls es fehlt. Das kann etwas
+		dauern. Für Ollama auf einem anderen Rechner geben Sie dessen Serveradresse an und wählen ein dort installiertes Modell.</li>
+	<li><span class="ui">OpenAI-kompatible API</span> — Geben Sie die API-Basisadresse, die Modell-ID und,
+		falls erforderlich, den API-Key ein. Für OpenAI verwenden Sie <code>https://api.openai.com/v1/</code>. Für Azure OpenAI
+		verwenden Sie die Basisadresse Ihrer Ressource mit <code>/openai/v1/</code> und tragen als Modell den Namen eines
+		Deployments ein, das Chat Completions unterstützt. Falls die Liste nicht verfügbar ist, geben Sie die Modell-ID oder
+		den Deployment-Namen direkt ein.</li>
+	<li><span class="ui">GitHub Copilot</span> — Klicken Sie bei Bedarf auf <span class="ui">Bei GitHub anmelden…</span>,
+		schließen Sie die Anmeldung im Browser ab und wählen Sie ein Modell, das für Ihr Konto verfügbar ist. Die Copilot-Laufzeit
+		verwaltet die Anmeldung für Ihr Konto.</li>
+</ul>
+
+<p><span class="ui">Modell testen</span> sendet eine kurze Testnachricht. Wenn ein lokales Ollama-Modell erst heruntergeladen
+werden muss, speichern Sie zuerst die Einstellungen und wiederholen Sie danach den Test. Lehnt ein gehosteter Anbieter den
+Test ab, prüfen Sie Basisadresse, Modell oder Deployment sowie den API-Key oder den Kontozugriff. Prüfen Sie bei einem Limit
+die Nutzungslimits oder das Guthaben Ihres API-Kontos.</p>
+
+<div class="note">
+	<p>Beim <a href="tools.html#generate">Generieren einer Tabelle</a> gehen ihre Symbole und Texte zusammen mit den Sprachcodes
+		an den konfigurierten Anbieter. Wenn die Texte auf Ihrem Rechner bleiben sollen, verwenden Sie einen lokal laufenden
+		Ollama-Server mit einem lokalen Modell.</p>
+</div>
+
 <h2>Gespeicherte Einstellungen</h2>
 
 <p>Der Editor speichert seine Einstellungen für jeden Benutzer unter <code>%LOCALAPPDATA%\robbiblubber.org\led</code>:</p>
 
 <table>
 	<tr><th>Datei</th><th>Inhalt</th></tr>
-	<tr><td><code>led.settings</code></td><td>Sprache des Editors, Suchverlauf und Suchoptionen</td></tr>
+	<tr><td><code>led.settings</code></td><td>Sprache des Editors, Suchverlauf und Suchoptionen sowie Aktivierung und Geltungsbereich der KI-Einstellungen</td></tr>
+	<tr><td><code>led.models</code></td><td>Modelleinstellungen für den Editor bei Verwendung der anwendungsspezifischen Datei</td></tr>
 	<tr><td><code>led.recent</code></td><td>Die Liste der zuletzt geöffneten Dateien</td></tr>
 	<tr><td><code>led.layout</code></td><td>Positionen und Größen der Fenster und Breiten der Tabellenspalten</td></tr>
 	<tr><td><code>led.themes</code></td><td>Das Theme des Editors</td></tr>
 </table>
+
+<p>Die gemeinsamen Modelleinstellungen stehen in <code>settings.dat</code> unter
+<code>%LOCALAPPDATA%</code> im Ordner <code>robbiblubber.org\LanguageModels</code>.</p>
 
 <div class="tip">
 	<p>Öffnet sich ein Fenster an einer unerwarteten Stelle, schließen Sie den Editor und löschen Sie <code>led.layout</code>. Alle

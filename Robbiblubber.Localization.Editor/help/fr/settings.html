@@ -33,6 +33,8 @@
 <p class="lead"><span class="menu">Outils › Paramètres...</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) ouvre les paramètres
 de l'éditeur.</p>
 
+<p><a href="#ai">Assistance IA</a></p>
+
 <h2>Langue de l'éditeur</h2>
 
 <p>Sous <span class="ui">Environnement › Langues</span>, choisissez la <span class="ui">Langue de l'interface</span>. Toutes les
@@ -92,17 +94,74 @@ thèmes sont enregistrés aussitôt, même si vous fermez ensuite les paramètre
 	Chaque application mémorise son propre choix de thème.</p>
 </div>
 
+<h2 id="ai">Assistance IA</h2>
+
+<p>Ouvrez l'onglet <span class="ui">Assistance IA</span> et cochez
+<span class="ui">Activer l’intégration de l’IA</span>. Choisissez où conserver les paramètres du modèle, puis cliquez sur
+<span class="ui">Configurer…</span> pour choisir un fournisseur et un modèle.</p>
+
+<ul>
+	<li><span class="ui">Utiliser les paramètres IA globaux</span> — Lit et enregistre les paramètres du modèle communs
+		aux applications compatibles de robbiblubber.org dans votre compte Windows. Décochez cette option pour utiliser le
+		fichier de paramètres propre à l'éditeur.</li>
+	<li><span class="ui">Protéger par mot de passe</span> — Indique si le fichier de paramètres sélectionné est
+		chiffré. Cochez cette option pour le chiffrer lors de l'enregistrement. L'éditeur demande le mot de passe lorsqu'il doit
+		lire un fichier protégé, par exemple pour ouvrir les paramètres du modèle ou générer une table.</li>
+</ul>
+
+<p>En l’absence de mot de passe pour le fichier, Windows protège tout de même la clé API enregistrée dans votre compte utilisateur.</p>
+
+<p>Au premier usage, l'éditeur sélectionne les paramètres de modèle partagés s'ils existent déjà et s'il n'a pas encore ses propres paramètres de modèle.</p>
+
+<p>Cliquez sur <span class="ui">OK</span> dans la boîte de dialogue du modèle pour revenir aux paramètres. Le bouton
+<span class="ui">OK</span> dans les paramètres applique vos choix et enregistre les modifications dans le fichier sélectionné.
+<span class="ui">Annuler</span> dans les paramètres abandonne les modifications IA en cours. Si vous désactivez l'intégration
+de l'IA, les paramètres du modèle restent disponibles pour plus tard.</p>
+
+<h3>Choisir un fournisseur</h3>
+
+<ul>
+	<li><span class="ui">Ollama</span> — Pour une installation locale, utilisez l'adresse de base
+		<code>http://127.0.0.1:11434/</code> (ou votre port local). Choisissez un modèle installé ou à télécharger, ou saisissez son
+		nom avec un tag facultatif. Lors de l'enregistrement d'une nouvelle configuration, l'éditeur démarre ou installe Ollama
+		localement si nécessaire, puis télécharge le modèle choisi s'il manque. Cela peut prendre du temps. Si Ollama fonctionne
+		sur un autre ordinateur, saisissez l'adresse de ce serveur et choisissez un modèle qui y est déjà installé.</li>
+	<li><span class="ui">API compatible OpenAI</span> — Saisissez l'adresse de base de l'API du fournisseur,
+		l'identifiant du modèle et la clé API si elle est requise. Pour OpenAI, utilisez <code>https://api.openai.com/v1/</code>.
+		Pour Azure OpenAI, utilisez l'adresse de base <code>/openai/v1/</code> de votre ressource et saisissez comme modèle le nom
+		d'un déploiement compatible avec Chat Completions. Si la liste est indisponible, saisissez directement l'identifiant du
+		modèle ou le nom du déploiement.</li>
+	<li><span class="ui">GitHub Copilot</span> — Cliquez sur <span class="ui">Se connecter à GitHub…</span> si
+		nécessaire. Terminez la connexion dans le navigateur, puis choisissez un modèle disponible pour votre compte.
+		L'environnement d'exécution de Copilot gère la connexion à votre compte.</li>
+</ul>
+
+<p><span class="ui">Tester le modèle</span> envoie un court message de test. Si un modèle Ollama local doit encore être
+téléchargé, enregistrez d'abord les paramètres, puis relancez le test. Si un fournisseur hébergé rejette le test, vérifiez
+l'adresse, le modèle ou le déploiement, et la clé API ou les droits du compte. En cas de limite atteinte, vérifiez les limites
+d'utilisation ou les crédits de votre compte API.</p>
+
+<div class="note">
+	<p>Lorsque vous <a href="tools.html#generate">générez une table</a>, ses symboles et ses textes sont envoyés au fournisseur
+		configuré avec les codes de langue. Si les textes doivent rester sur votre ordinateur, utilisez un serveur Ollama qui
+		s'exécute localement avec un modèle local.</p>
+</div>
+
 <h2>Paramètres enregistrés</h2>
 
 <p>L'éditeur conserve ses paramètres pour chaque utilisateur dans <code>%LOCALAPPDATA%\robbiblubber.org\led</code> :</p>
 
 <table>
 	<tr><th>Fichier</th><th>Contenu</th></tr>
-	<tr><td><code>led.settings</code></td><td>Langue de l'éditeur, historique et options de recherche</td></tr>
+	<tr><td><code>led.settings</code></td><td>Langue de l'éditeur, historique et options de recherche, activation de l'IA et choix du fichier de paramètres</td></tr>
+	<tr><td><code>led.models</code></td><td>Paramètres du modèle de l'éditeur lorsqu'il utilise son propre fichier</td></tr>
 	<tr><td><code>led.recent</code></td><td>La liste des fichiers récents</td></tr>
 	<tr><td><code>led.layout</code></td><td>Positions et tailles des fenêtres, largeurs des colonnes des tables</td></tr>
 	<tr><td><code>led.themes</code></td><td>Le thème de l'éditeur</td></tr>
 </table>
+
+<p>Les paramètres de modèle partagés sont enregistrés dans <code>settings.dat</code> sous
+<code>%LOCALAPPDATA%</code>, dans le dossier <code>robbiblubber.org\LanguageModels</code>.</p>
 
 <div class="tip">
 	<p>Si une fenêtre s'ouvre à un endroit inattendu, fermez l'éditeur et supprimez <code>led.layout</code>. Toutes les fenêtres

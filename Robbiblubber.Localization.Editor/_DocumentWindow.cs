@@ -231,6 +231,7 @@ internal partial class _DocumentWindow: Form
 		if(_Binding) return;
 
 		_UpdateContents();
+		_MenuToolsGenerate.Enabled = _Document is _TableDocument table && table.HasSymbols;
 		_LabelMessage.Text = string.Empty;
 
 		string title = _Caption + " - " + "led:app.name".LookUp("Localization Editor");

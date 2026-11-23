@@ -33,6 +33,8 @@
 <p class="lead">Das Menü <span class="menu">Extras</span> hilft bei langen Texten und dabei, mehrere Tabellen auf demselben Stand
 zu halten. Die Befehle stehen in Fenstern von Sprachtabellen zur Verfügung.</p>
 
+<p><a href="#generate">Eine Sprachtabelle generieren</a></p>
+
 <h2>Texteditor</h2>
 
 <p>Der Texteditor zeigt einen Text mit echten Zeilenumbrüchen und Tabulatoren; so lassen sich längere Texte leichter lesen und
@@ -81,6 +83,38 @@ aktuellen Tabelle fehlen. Damit können Sie</p>
 
 <p>Importierte Zeilen werden mit den Texten der anderen Tabelle am Ende angefügt und markiert, damit Sie sehen, was neu ist.
 Vorhandene Zeilen und der Kopf werden nie verändert. Fehlt nichts, teilt Ihnen der Editor das mit.</p>
+
+<h2 id="generate">Eine Sprachtabelle generieren</h2>
+
+<p><span class="menu">Extras › Generieren...</span> (<kbd>Strg</kbd>+<kbd>G</kbd>) übersetzt die Texte der geöffneten
+Sprachtabelle mit dem konfigurierten Modell. Wenn die KI-Integration ausgeschaltet ist oder die Modelleinstellungen
+unvollständig sind, bietet der Editor an, den Reiter <a href="settings.html#ai">KI-Unterstützung</a> zu öffnen.</p>
+
+<ol class="steps">
+	<li>Öffnen Sie die Ausgangstabelle und prüfen Sie das Feld <span class="ui">Sprache</span>, zum Beispiel <code>en</code>.</li>
+	<li>Öffnen Sie <span class="menu">Extras › Generieren...</span>. Suchen Sie unter <span class="ui">Zielsprache</span>
+		nach Name oder Code, oder geben Sie einen Code wie <code>de-AT</code> ein. Klicken Sie auf
+		<span class="ui">Generieren</span>.</li>
+	<li>Warten Sie auf das Ergebnis oder beenden Sie den Vorgang mit <span class="ui">Abbrechen</span>. Das Ergebnis öffnet
+		sich als ungespeicherte Tabelle in einem neuen Fenster. Prüfen Sie Texte, Platzhalter und Menükürzel und speichern Sie
+		die Tabelle unter einem neuen Namen. Die Ausgangstabelle bleibt unverändert.</li>
+</ol>
+
+<h3>Einen regionalen Patch generieren</h3>
+
+<p>Ist die Zielsprache eine spezifischere Variante der Ausgangssprache, zum Beispiel <code>de-CH</code> aus <code>de</code>,
+fragt der Editor, ob er einen Patch generieren soll. Mit <span class="ui">Ja</span> enthält das Ergebnis nur die angepassten
+Einträge, mit <span class="ui">Nein</span> die vollständige Tabelle. Damit der Patch in Ihrer Anwendung greift, tragen Sie
+<code>de</code> als Basisschlüssel in der <a href="definitions.html">Sprachdefinition</a> von <code>de-CH</code> ein und
+liefern Sie beide Tabellen mit. Fehlende Einträge im Patch kommen dann aus der Basissprache.</p>
+
+<div class="note">
+	<p>Kann Ollama einzelne Einträge auch nach einem weiteren Versuch nicht übersetzen oder anpassen, zeigt der Editor
+		die Anzahl der betroffenen Einträge und bis zu zehn Symbole an. Das verfügbare Ergebnis wird geöffnet. In einer vollständigen Tabelle steht bei diesen
+		Einträgen der Quelltext. Im Patch fehlen sie, damit die Basissprache ihre Texte liefert. Prüfen Sie die betroffenen
+		Einträge vor der Verwendung.</p>
+</div>
+
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Zurück</small>Suchen und Ersetzen</a>
 				<a class="next" href="definitions.html"><small>Weiter</small>Sprachdefinitionen</a>

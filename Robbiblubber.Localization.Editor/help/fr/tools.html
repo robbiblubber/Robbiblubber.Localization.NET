@@ -33,6 +33,8 @@
 <p class="lead">Le menu <span class="menu">Outils</span> vous aide à travailler sur les textes longs et à garder plusieurs tables
 à jour les unes par rapport aux autres. Les outils sont disponibles dans les fenêtres des tables de langue.</p>
 
+<p><a href="#generate">Générer une table de langue</a></p>
+
 <h2>Éditeur de texte</h2>
 
 <p>L'éditeur de texte affiche un texte avec de vrais sauts de ligne et de vraies tabulations, ce qui facilite la lecture et
@@ -82,6 +84,36 @@ la table active. Utilisez cette commande pour</p>
 <p>Les lignes importées sont ajoutées à la fin de la table avec les textes de l'autre table et sont sélectionnées, pour que vous
 voyiez ce qui est nouveau. Les lignes existantes et l'en-tête ne sont jamais modifiés. Si rien ne manque, l'éditeur vous
 l'indique.</p>
+
+<h2 id="generate">Générer une table de langue</h2>
+
+<p><span class="menu">Outils › Générer...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) traduit les textes de la table ouverte avec
+le modèle configuré. Si l'intégration de l'IA est désactivée ou si les paramètres du modèle sont incomplets, l'éditeur
+propose d'ouvrir l'onglet <a href="settings.html#ai">Assistance IA</a>.</p>
+
+<ol class="steps">
+	<li>Ouvrez la table source et vérifiez le champ <span class="ui">Langue</span>, par exemple <code>en</code>.</li>
+	<li>Ouvrez <span class="menu">Outils › Générer...</span>. Sous <span class="ui">Langue cible</span>, recherchez un nom
+		ou un code, ou saisissez un code tel que <code>de-AT</code>. Cliquez sur <span class="ui">Générer</span>.</li>
+	<li>Attendez le résultat ou cliquez sur <span class="ui">Annuler</span> pour arrêter. Le résultat s'ouvre dans une nouvelle
+		fenêtre, sous forme de table non enregistrée. Vérifiez les textes, les espaces réservés et les touches
+		d’accès des menus, puis enregistrez la table sous un nouveau nom. La table source reste inchangée.</li>
+</ol>
+
+<h3>Générer un patch régional</h3>
+
+<p>Si la langue cible est une variante plus précise de la langue source, par exemple <code>de-CH</code> à partir de
+<code>de</code>, l'éditeur propose de générer un patch. Choisissez <span class="ui">Oui</span> pour conserver uniquement
+les entrées adaptées ou <span class="ui">Non</span> pour obtenir une table complète. Pour utiliser le patch dans votre
+application, indiquez <code>de</code> comme clé de base dans la <a href="definitions.html">définition de langue</a> de
+<code>de-CH</code> et distribuez les deux tables. Les entrées absentes du patch sont alors fournies par la langue de base.</p>
+
+<div class="note">
+	<p>Si Ollama ne parvient toujours pas à traduire ou à adapter certaines entrées après un nouvel essai, l'éditeur indique le nombre d'entrées concernées, affiche jusqu'à dix symboles et ouvre le résultat disponible. Dans une table complète, ces entrées conservent le texte
+		source. Dans un patch, elles sont omises et la langue de base fournit leurs textes. Vérifiez les entrées concernées
+		avant d'utiliser le résultat.</p>
+</div>
+
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Précédent</small>Rechercher et remplacer</a>
 				<a class="next" href="definitions.html"><small>Suivant</small>Définitions de langue</a>

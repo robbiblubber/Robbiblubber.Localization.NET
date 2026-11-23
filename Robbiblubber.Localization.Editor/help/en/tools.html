@@ -33,6 +33,8 @@
 <p class="lead">The <span class="menu">Tools</span> menu helps with long texts and with keeping several tables in step. The tools
 are available in language table windows.</p>
 
+<p><a href="#generate">Generate a language table</a></p>
+
 <h2>Text editor</h2>
 
 <p>The text editor shows a text with real line breaks and tabs, which makes longer texts easier to read and write. Open it
@@ -79,6 +81,34 @@ current table. Use it to</p>
 
 <p>Imported rows are added at the end of the table with the texts of the other table and are selected, so you can see what is
 new. Existing rows and the header are never changed. If nothing is missing, the editor tells you so.</p>
+
+<h2 id="generate">Generate a language table</h2>
+
+<p><span class="menu">Tools › Generate...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) uses the configured model to translate the
+texts of the open language table. If AI is off or the model settings are incomplete, the editor offers to open
+<a href="settings.html#ai">AI Support</a>.</p>
+
+<ol class="steps">
+	<li>Open the source table and check its <span class="ui">Locale</span> field, for example <code>en</code>.</li>
+	<li>Open <span class="menu">Tools › Generate...</span>. Under <span class="ui">Target language</span>, search by name or
+		code, or type a code such as <code>de-AT</code>. Click <span class="ui">Generate</span>.</li>
+	<li>Wait for the result, or click <span class="ui">Cancel</span> to stop. The result opens in a new, unsaved table window.
+		Review the texts, placeholders and menu shortcuts, then save the table under a new name. The source table stays as it was.</li>
+</ol>
+
+<h3>Generate a regional patch</h3>
+
+<p>If the target is a more specific variant of the source locale, such as <code>de-CH</code> from <code>de</code>, the editor
+asks whether to generate a patch. Choose <span class="ui">Yes</span> to include only the adapted entries or
+<span class="ui">No</span> to include the full table. For the patch to work in your application, set <code>de</code> as the
+base key of <code>de-CH</code> in its <a href="definitions.html">locale definition</a> and distribute both tables. Entries
+omitted from the patch are then taken from the base locale.</p>
+
+<div class="note">
+	<p>If Ollama still cannot translate or adapt individual entries after a retry, the editor shows how many entries are affected, lists up to ten symbols and opens the available result. A full table keeps the source text for those entries. A patch leaves those entries out
+		so the base locale supplies their texts. Review the affected entries before using the result.</p>
+</div>
+
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Previous</small>Find and replace</a>
 				<a class="next" href="definitions.html"><small>Next</small>Locale definitions</a>

@@ -128,8 +128,11 @@ culture name before the extension (for example `app-fr.ltab`).
 
 - **Localization Editor** (`led`) creates and edits language tables and locale
   definitions, with find and replace, a text editor for long texts, sorting,
-  import of missing entries from another table and a help in English, German,
-  French and Indonesian.
+  import of missing entries, optional AI translation and regional patches.
+  The [editor and its help](../Robbiblubber.Localization.Editor/readme.md) are
+  available in English, German, French and Indonesian. Applications can use
+  [Localization Generation](../Robbiblubber.Localization.Generation/readme.md)
+  to generate tables from code.
 - **Locale Definition Build Tool** (`bloc`) creates locale definitions on the
   command line, for example
   `bloc de.locale -k de -n Deutsch -s de16.png -l de32.png`; `bloc --help`

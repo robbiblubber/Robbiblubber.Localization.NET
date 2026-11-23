@@ -36,12 +36,20 @@
     <None Include="..\res\led.en.ltab" Link="locale\led.en.ltab" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\res\led.fr.ltab" Link="locale\led.fr.ltab" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\res\led.id.ltab" Link="locale\led.id.ltab" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\res\led.languages.de.ltab" Link="locale\led.languages.de.ltab" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\res\led.languages.en.ltab" Link="locale\led.languages.en.ltab" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\res\led.languages.fr.ltab" Link="locale\led.languages.fr.ltab" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\res\led.languages.id.ltab" Link="locale\led.languages.id.ltab" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\res\led.languages.license.txt" Link="locale\led.languages.license.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook.Controls\Robbiblubber.Spellbook.Controls.csproj" />
     <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook\Robbiblubber.Spellbook.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Util.NET\Robbiblubber.Util.LanguageModels\Robbiblubber.Util.LanguageModels.csproj" />
+    <ProjectReference Include="..\..\Robbiblubber.Util.NET\Robbiblubber.Util.LanguageModels.Controls\Robbiblubber.Util.LanguageModels.Controls.csproj" />
     <ProjectReference Include="..\Robbiblubber.Localization.Controls\Robbiblubber.Localization.Controls.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Localization.Generation\Robbiblubber.Localization.Generation.csproj" />
     <ProjectReference Include="..\Robbiblubber.Localization\Robbiblubber.Localization.csproj" />
   </ItemGroup>
 

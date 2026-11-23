@@ -1,0 +1,22 @@
+﻿cid = lang.def;
+version = 3.0;
+
+data
+{
+    definition.large = &Grosses Symbol:;
+    definition.nolarge = Die Sprache hat kein grosses Symbol\; stattdessen wird das kleine verwendet.;
+    dialog.close = Schliessen;
+    find.matchcase = &Gross-\/Kleinschreibung;
+    menu.file.close = Sch&liessen;
+    save.open = Die Datei ist in einem anderen Fenster geöffnet. Schliessen Sie sie zuerst dort.;
+}
+
+header
+{
+    author = robbiblubber.org;
+    key = led;
+    lang = de-CH;
+    name = Localization Editor (Deutsch);
+    prefixes = led;
+    version = 1.0;
+}

@@ -33,6 +33,8 @@
 <p class="lead">Menu <span class="menu">Alat</span> membantu Anda dengan teks panjang dan dengan menjaga beberapa tabel tetap
 selaras. Alat-alat ini tersedia di jendela tabel bahasa.</p>
 
+<p><a href="#generate">Membuat tabel bahasa</a></p>
+
 <h2>Editor teks</h2>
 
 <p>Editor teks menampilkan teks dengan baris baru dan tab yang sebenarnya, sehingga teks yang lebih panjang lebih mudah dibaca dan
@@ -80,6 +82,37 @@ Gunakan fitur ini untuk</p>
 <p>Baris yang diimpor ditambahkan di akhir tabel dengan teks dari tabel lain tersebut dan langsung dipilih, sehingga Anda dapat
 melihat apa yang baru. Baris yang sudah ada dan bagian kepala tidak pernah diubah. Jika tidak ada yang kurang, editor
 memberitahukannya kepada Anda.</p>
+
+<h2 id="generate">Membuat tabel bahasa</h2>
+
+<p><span class="menu">Alat › Buat...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) menerjemahkan teks dalam tabel yang terbuka
+menggunakan model yang sudah dikonfigurasi. Jika integrasi AI dimatikan atau pengaturan model belum lengkap, editor
+menawarkan untuk membuka tab <a href="settings.html#ai">Dukungan AI</a>.</p>
+
+<ol class="steps">
+	<li>Buka tabel sumber dan periksa kolom <span class="ui">Bahasa</span>, misalnya <code>en</code>.</li>
+	<li>Buka <span class="menu">Alat › Buat...</span>. Pada <span class="ui">Bahasa tujuan</span>, cari nama atau kode
+		bahasa, atau ketik kode seperti <code>de-AT</code>. Klik <span class="ui">Buat</span>.</li>
+	<li>Tunggu hasilnya, atau klik <span class="ui">Batal</span> untuk menghentikan proses. Hasilnya terbuka sebagai tabel
+		yang belum disimpan di jendela baru. Periksa teks, placeholder, dan pintasan menu, lalu simpan tabel dengan nama baru.
+		Tabel sumber tetap seperti semula.</li>
+</ol>
+
+<h3>Membuat patch regional</h3>
+
+<p>Jika bahasa tujuan adalah varian yang lebih spesifik dari bahasa sumber, misalnya <code>de-CH</code> dari <code>de</code>,
+editor menanyakan apakah Anda ingin membuat patch. Pilih <span class="ui">Ya</span> untuk menyertakan hanya entri yang
+disesuaikan, atau <span class="ui">Tidak</span> untuk membuat tabel lengkap. Agar patch berfungsi di aplikasi Anda, tetapkan
+<code>de</code> sebagai kunci dasar dalam <a href="definitions.html">definisi bahasa</a> <code>de-CH</code> dan sertakan
+kedua tabel. Entri yang tidak ada dalam patch akan diambil dari bahasa dasar.</p>
+
+<div class="note">
+	<p>Jika Ollama masih gagal menerjemahkan atau menyesuaikan beberapa entri setelah dicoba lagi, editor menampilkan jumlah
+		entri yang terdampak dan hingga sepuluh simbol, lalu membuka hasil yang tersedia. Tabel lengkap mempertahankan teks sumber untuk entri tersebut.
+		Patch melewati entri tersebut sehingga teksnya diambil dari bahasa dasar. Periksa entri tersebut sebelum menggunakan
+		hasilnya.</p>
+</div>
+
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Sebelumnya</small>Cari dan ganti</a>
 				<a class="next" href="definitions.html"><small>Berikutnya</small>Definisi bahasa</a>

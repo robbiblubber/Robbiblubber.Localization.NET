@@ -33,6 +33,8 @@
 <p class="lead"><span class="menu">Alat › Pengaturan...</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) membuka pengaturan
 editor.</p>
 
+<p><a href="#ai">Dukungan AI</a></p>
+
 <h2>Bahasa editor</h2>
 
 <p>Di <span class="ui">Lingkungan › Bahasa</span>, pilih <span class="ui">Bahasa Antarmuka</span>. Semua jendela langsung beralih,
@@ -90,17 +92,71 @@ langsung disimpan, meskipun setelah itu Anda menutup pengaturan dengan <span cla
 	mengingat pilihan temanya sendiri.</p>
 </div>
 
+<h2 id="ai">Dukungan AI</h2>
+
+<p>Buka tab <span class="ui">Dukungan AI</span> dan centang <span class="ui">Aktifkan Integrasi AI</span>. Pilih tempat
+menyimpan pengaturan model, lalu klik <span class="ui">Konfigurasikan…</span> untuk memilih penyedia dan model.</p>
+
+<ul>
+	<li><span class="ui">Gunakan pengaturan AI global</span> — Membaca dan menyimpan pengaturan model yang dipakai
+		bersama oleh aplikasi robbiblubber.org yang kompatibel di akun Windows Anda. Hapus centang untuk memakai berkas
+		pengaturan khusus editor.</li>
+	<li><span class="ui">Lindungi dengan kata sandi</span> — Menunjukkan apakah berkas pengaturan yang dipilih
+		terenkripsi. Centang untuk mengenkripsi berkas saat disimpan. Editor meminta kata sandi ketika perlu membaca berkas yang
+		dilindungi, misalnya saat membuka pengaturan model atau membuat tabel.</li>
+</ul>
+
+<p>Jika berkas tidak memakai kata sandi, Windows tetap melindungi kunci API yang tersimpan melalui akun pengguna Anda.</p>
+
+<p>Saat pertama kali digunakan, editor memilih pengaturan model bersama jika berkasnya sudah ada dan editor belum memiliki pengaturan model sendiri.</p>
+
+<p>Klik <span class="ui">OK</span> di dialog model untuk kembali ke pengaturan. Klik <span class="ui">OK</span> di pengaturan
+untuk menerapkan pilihan dan menyimpan perubahan ke berkas yang dipilih. <span class="ui">Batal</span> di pengaturan
+membuang perubahan AI yang belum disimpan. Jika integrasi AI dimatikan, pengaturan model yang tersimpan tetap tersedia
+untuk digunakan nanti.</p>
+
+<h3>Memilih penyedia</h3>
+
+<ul>
+	<li><span class="ui">Ollama</span> — Untuk instalasi lokal, gunakan alamat dasar
+		<code>http://127.0.0.1:11434/</code> (atau port lokal Anda). Pilih model yang terpasang atau tersedia untuk diunduh,
+		atau masukkan nama model dengan tag opsional. Saat konfigurasi baru disimpan, editor menjalankan atau memasang
+		Ollama lokal jika diperlukan, lalu mengunduh model yang dipilih jika belum terpasang. Proses ini bisa memakan waktu.
+		Untuk Ollama di komputer lain, masukkan alamat servernya dan pilih model yang sudah terpasang di sana.</li>
+	<li><span class="ui">API kompatibel OpenAI</span> — Masukkan alamat dasar API penyedia, ID model, dan kunci API
+		jika diperlukan. Untuk OpenAI, gunakan <code>https://api.openai.com/v1/</code>. Untuk Azure OpenAI, gunakan alamat
+		dasar <code>/openai/v1/</code> dari sumber daya Anda dan isi model dengan nama deployment yang mendukung Chat Completions.
+		Jika daftar model tidak tersedia, ketik ID model atau nama deployment secara langsung.</li>
+	<li><span class="ui">GitHub Copilot</span> — Klik <span class="ui">Masuk dengan GitHub…</span> jika diminta.
+		Selesaikan proses masuk di browser, lalu pilih model yang tersedia untuk akun Anda. Runtime Copilot mengelola proses
+		masuk ke akun tersebut.</li>
+</ul>
+
+<p><span class="ui">Uji Model</span> mengirim pesan uji singkat. Jika model Ollama lokal masih perlu diunduh, simpan
+pengaturan terlebih dahulu lalu ulangi pengujian. Jika penyedia jarak jauh menolak pengujian, periksa alamat dasar, model
+atau deployment, dan kunci API atau akses akun. Jika batas tercapai, periksa kuota atau kredit akun API Anda.</p>
+
+<div class="note">
+	<p>Saat Anda <a href="tools.html#generate">membuat tabel</a>, simbol dan teksnya dikirim bersama kode bahasa ke penyedia
+		yang dikonfigurasi. Jika teks harus tetap berada di komputer Anda, gunakan server Ollama yang berjalan secara lokal
+		dengan model lokal.</p>
+</div>
+
 <h2>Pengaturan yang disimpan</h2>
 
 <p>Editor menyimpan pengaturannya untuk setiap pengguna di <code>%LOCALAPPDATA%\robbiblubber.org\led</code>:</p>
 
 <table>
 	<tr><th>Berkas</th><th>Isi</th></tr>
-	<tr><td><code>led.settings</code></td><td>Bahasa editor, riwayat pencarian, dan opsi pencarian</td></tr>
+	<tr><td><code>led.settings</code></td><td>Bahasa editor, riwayat dan opsi pencarian, serta status dan cakupan pengaturan AI</td></tr>
+	<tr><td><code>led.models</code></td><td>Pengaturan model khusus editor saat memakai berkas pengaturan aplikasi</td></tr>
 	<tr><td><code>led.recent</code></td><td>Daftar berkas terakhir</td></tr>
 	<tr><td><code>led.layout</code></td><td>Posisi dan ukuran jendela serta lebar kolom tabel</td></tr>
 	<tr><td><code>led.themes</code></td><td>Tema editor</td></tr>
 </table>
+
+<p>Pengaturan model bersama disimpan dalam <code>settings.dat</code> di folder
+<code>robbiblubber.org\LanguageModels</code> dalam <code>%LOCALAPPDATA%</code>.</p>
 
 <div class="tip">
 	<p>Jika sebuah jendela terbuka di tempat yang tidak terduga, tutup editor dan hapus <code>led.layout</code>. Semua jendela

@@ -62,6 +62,8 @@ partial class _DocumentWindow
 		_MenuToolsTextEditor = new ToolStripMenuItem();
 		_MenuToolsSort = new ToolStripMenuItem();
 		_MenuToolsImport = new ToolStripMenuItem();
+		_MenuToolsSep0 = new ToolStripSeparator();
+		_MenuToolsGenerate = new ToolStripMenuItem();
 		_MenuToolsSep1 = new ToolStripSeparator();
 		_MenuToolsSettings = new ToolStripMenuItem();
 		_MenuWindow = new ToolStripMenuItem();
@@ -335,7 +337,7 @@ partial class _DocumentWindow
 		//
 		// _MenuTools
 		//
-		_MenuTools.DropDownItems.AddRange(new ToolStripItem[] { _MenuToolsTextEditor, _MenuToolsSort, _MenuToolsImport, _MenuToolsSep1, _MenuToolsSettings });
+		_MenuTools.DropDownItems.AddRange(new ToolStripItem[] { _MenuToolsTextEditor, _MenuToolsSort, _MenuToolsImport, _MenuToolsSep0, _MenuToolsGenerate, _MenuToolsSep1, _MenuToolsSettings });
 		_Locale.SetLocaleSymbol(_MenuTools, "led:menu.tools");
 		_MenuTools.Name = "_MenuTools";
 		_MenuTools.Size = new Size(47, 20);
@@ -369,6 +371,21 @@ partial class _DocumentWindow
 		_MenuToolsImport.Text = "&Import...";
 		_MenuToolsImport.Click += _MenuToolsImport_Click;
 		//
+		// _MenuToolsSep0
+		//
+		_MenuToolsSep0.Name = "_MenuToolsSep0";
+		_MenuToolsSep0.Size = new Size(177, 6);
+		//
+		// _MenuToolsGenerate
+		//
+		_MenuToolsGenerate.Image = (Image) resources.GetObject("_MenuToolsGenerate.Image");
+		_Locale.SetLocaleSymbol(_MenuToolsGenerate, "led:menu.tools.generate");
+		_MenuToolsGenerate.Name = "_MenuToolsGenerate";
+		_MenuToolsGenerate.ShortcutKeys =  Keys.Control | Keys.G;
+		_MenuToolsGenerate.Size = new Size(180, 22);
+		_MenuToolsGenerate.Text = "&Generate...";
+		_MenuToolsGenerate.Click += _MenuToolsGenerate_Click;
+		// 
 		// _MenuToolsSep1
 		//
 		_MenuToolsSep1.Name = "_MenuToolsSep1";
@@ -621,6 +638,8 @@ partial class _DocumentWindow
 	private System.Windows.Forms.ToolStripMenuItem _MenuToolsTextEditor;
 	private System.Windows.Forms.ToolStripMenuItem _MenuToolsSort;
 	private System.Windows.Forms.ToolStripMenuItem _MenuToolsImport;
+	private System.Windows.Forms.ToolStripSeparator _MenuToolsSep0;
+	private System.Windows.Forms.ToolStripMenuItem _MenuToolsGenerate;
 	private System.Windows.Forms.ToolStripSeparator _MenuToolsSep1;
 	private System.Windows.Forms.ToolStripMenuItem _MenuToolsSettings;
 	private System.Windows.Forms.ToolStripMenuItem _MenuWindow;

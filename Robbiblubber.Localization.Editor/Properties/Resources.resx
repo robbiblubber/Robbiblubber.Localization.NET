@@ -192,6 +192,9 @@
   <data name="_MenuHelpShowHelp_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Menus\_MenuHelpShowHelp_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="_MenuToolsGenerate_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menus\_MenuToolsGenerate_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="_MenuToolsImport_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Menus\_MenuToolsImport_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

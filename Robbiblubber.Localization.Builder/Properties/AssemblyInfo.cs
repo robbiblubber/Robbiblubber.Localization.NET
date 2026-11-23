@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 
 
-[assembly: AssemblyTitle("Robbiblubber.Localization.Builder")]
+[assembly: AssemblyTitle("bloc")]
 [assembly: AssemblyDescription("robbiblubber.org Locale Definition Build Tool")]
 [assembly: AssemblyConfiguration("")]
 

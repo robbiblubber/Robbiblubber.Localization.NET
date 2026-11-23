@@ -2,6 +2,7 @@
 
 using Robbiblubber.Spellbook;
 using Robbiblubber.Spellbook.Controls.Themes;
+using Robbiblubber.Util.LanguageModels;
 
 using System.Runtime.Versioning;
 
@@ -28,6 +29,37 @@ internal static class _Settings
 	internal static string _FileName
 	{
 		get { return Path.Combine(PathOp.UserConfigurationPath, "led.settings"); }
+	}
+
+
+	/// <summary>Gets the editor's application-specific language model settings file.</summary>
+	internal static string _ModelFileName
+	{
+		get { return Path.Combine(PathOp.UserConfigurationPath, "led.models"); }
+	}
+
+
+	/// <summary>Gets or sets whether AI support is enabled for the editor.</summary>
+	internal static bool _EnableAiSupport
+	{
+		get; set;
+	}
+
+
+	/// <summary>Gets or sets the preferred AI settings scope, or null until one has been chosen.</summary>
+	internal static bool? _UseGlobalAiSettings
+	{
+		get; set;
+	}
+
+
+	/// <summary>Gets the effective AI settings scope, including the first-use default.</summary>
+	internal static bool _GetAiSettingsScope()
+	{
+		if(_UseGlobalAiSettings is bool shared) { return shared; }
+		if(File.Exists(_ModelFileName)) { return false; }
+		try { return new ModelConfigurationFile(_ModelFileName, true).Exists; }
+		catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException) { return false; }
 	}
 
 
@@ -127,6 +159,8 @@ internal static class _Settings
 			if(!File.Exists(_FileName)) return;
 
 			DdnElement cfg = Ddn.Open(_FileName);
+			_EnableAiSupport = cfg.Get("ai/enabled", false);
+			_UseGlobalAiSettings = cfg["ai/global"].Exists ? cfg.Get("ai/global", false) : null;
 			string? key = cfg["locale"].Value;
 			if((!string.IsNullOrWhiteSpace(key)) && Locale.Locales.TryGet(key, out Locale? l)) { Locale.Current = l; }
 
@@ -166,6 +200,8 @@ internal static class _Settings
 		{
 			DdnElement cfg = Ddn.Open(_FileName, true);
 			cfg.Set("locale", Locale.Current?.Key);
+			cfg.Set("ai/enabled", _EnableAiSupport);
+			if(_UseGlobalAiSettings is bool shared) { cfg.Set("ai/global", shared); }
 			cfg.Set("find/history", _FindHistory);
 			cfg.Set("find/replace", _ReplaceHistory);
 			cfg.Set("find/scope", _FindScope);

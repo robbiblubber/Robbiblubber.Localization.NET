@@ -4,8 +4,8 @@ using System.Runtime.InteropServices;
 
 
 
-[assembly: AssemblyTitle("Robbiblubber.Localization")]
-[assembly: AssemblyDescription("robbiblubber.org Localization Library")]
+[assembly: AssemblyTitle("Robbiblubber.Localization.Controls")]
+[assembly: AssemblyDescription("robbiblubber.org Localization Controls Library")]
 [assembly: AssemblyConfiguration("")]
 
 [assembly: InternalsVisibleTo("Robbiblubber.Localization.UnitTests")]
