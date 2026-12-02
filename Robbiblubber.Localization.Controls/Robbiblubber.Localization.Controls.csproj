@@ -23,6 +23,7 @@
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseFile>license.txt</PackageLicenseFile>
     <Version>2.4.6</Version>
+    
   </PropertyGroup>
 
   <ItemGroup>

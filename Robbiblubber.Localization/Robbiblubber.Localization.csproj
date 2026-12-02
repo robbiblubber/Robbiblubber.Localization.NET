@@ -22,6 +22,7 @@
     <RepositoryUrl>https://bitbucket.org/robbiblubber/robbiblubber.localization.net/</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>locale, localization</PackageTags>
+    
   </PropertyGroup>
 
   <ItemGroup>
