@@ -30,10 +30,9 @@
 		<main>
 <h1>Outils</h1>
 
-<p class="lead">Le menu <span class="menu">Outils</span> vous aide à travailler sur les textes longs et à garder plusieurs tables
-à jour les unes par rapport aux autres. Les outils sont disponibles dans les fenêtres des tables de langue.</p>
+<p class="lead">Les outils de table permettent de modifier les textes longs, de trier les entrées et de synchroniser les traductions. Vous pouvez aussi traduire un dossier d’aide HTML depuis toute fenêtre de document.</p>
 
-<p><a href="#generate">Générer une table de langue</a></p>
+<p><a href="#generate">Générer une table de langue</a> · <a href="#translate-help">Traduire un dossier d’aide HTML</a></p>
 
 <h2>Éditeur de texte</h2>
 
@@ -89,7 +88,7 @@ l'indique.</p>
 
 <p><span class="menu">Outils › Générer...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) traduit les textes de la table ouverte avec
 le modèle configuré. Si l'intégration de l'IA est désactivée ou si les paramètres du modèle sont incomplets, l'éditeur
-propose d'ouvrir l'onglet <a href="settings.html#ai">Assistance IA</a>.</p>
+propose d'ouvrir l'onglet <a href="settings.html#ai">Assistance IA</a>. La table source doit contenir au moins un symbole.</p>
 
 <ol class="steps">
 	<li>Ouvrez la table source et vérifiez le champ <span class="ui">Langue</span>, par exemple <code>en</code>.</li>
@@ -113,6 +112,18 @@ application, indiquez <code>de</code> comme clé de base dans la <a href="defini
 		source. Dans un patch, elles sont omises et la langue de base fournit leurs textes. Vérifiez les entrées concernées
 		avant d'utiliser le résultat.</p>
 </div>
+
+<h2 id="translate-help">Traduire l’aide</h2>
+
+<p><span class="menu">Outils › Traduire l’aide...</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</p>
+<ol class="steps">
+	<li>Choisissez le dossier d’aide d’une seule langue, par exemple <code>help/en</code>. Saisissez ou sélectionnez un dossier de destination distinct, tel que <code>help/fr</code>. Aucun des deux dossiers ne doit se trouver dans l’autre.</li>
+	<li>Choisissez la langue cible ou saisissez un code tel que <code>fr-CA</code>. L’éditeur utilise le modèle choisi dans les <a href="settings.html#ai">paramètres d’IA</a>. Cliquez sur <span class="ui">Traduire</span>.</li>
+</ol>
+
+<p>L’éditeur traduit les pages <code>.html</code> et <code>.htm</code>, y compris dans les sous-dossiers. Il traduit le texte, les titres des pages et les descriptions d’images, conserve les exemples de code et les raccourcis clavier, et copie les fichiers associés, dont les feuilles de style et les images.</p>
+<p>La barre d’état affiche le fichier en cours, son numéro et une barre de progression. Le total inclut les fichiers copiés. Vous pouvez annuler la traduction en cours. L’éditeur termine la traduction de toutes les pages avant de remplacer les fichiers de destination. Si le dossier de destination contient déjà des éléments, il demande confirmation au démarrage.</p>
+<p>Lorsque la barre d’état affiche <span class="ui">Terminé.</span>, vous pouvez cliquer sur <span class="ui">Fermer</span>. La fenêtre reste ouverte. Ouvrez ensuite la page d’accueil du dossier de destination dans un navigateur pour vérifier les textes et la navigation.</p>
 
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Précédent</small>Rechercher et remplacer</a>

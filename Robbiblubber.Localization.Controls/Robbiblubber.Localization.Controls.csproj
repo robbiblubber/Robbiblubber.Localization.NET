@@ -23,7 +23,6 @@
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseFile>license.txt</PackageLicenseFile>
     <Version>2.4.6</Version>
-    
   </PropertyGroup>
 
   <ItemGroup>
@@ -110,6 +109,30 @@
       <PackageCopyToOutput>True</PackageCopyToOutput>
     </None>
     <None Update="locale\spellbook.themeselector.id.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+    <None Update="locale\spellbook.exception.de.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+    <None Update="locale\spellbook.exception.en.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+    <None Update="locale\spellbook.exception.fr.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+    <None Update="locale\spellbook.exception.id.ltab">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Pack>True</Pack>
       <PackagePath>contentFiles\any\any\locale\</PackagePath>

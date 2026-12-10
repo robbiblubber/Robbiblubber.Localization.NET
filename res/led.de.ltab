@@ -107,6 +107,14 @@ data
     menu.help.about = &Info...;
     menu.help.showhelp = &Hilfe anzeigen...;
     menu.tools = E&xtras;
+    menu.tools.translatehelp = &Hilfe übersetzen...;
+    helptranslate.title = Hilfe übersetzen;
+    helptranslate.source = Quellordner der Hilfe auswählen;
+    helptranslate.target = Zielordner auswählen;
+    helptranslate.start = Übersetzen;
+    helptranslate.failed = Die Hilfe konnte nicht übersetzt werden.\n\n$ERROR;
+    helptranslate.done = Fertig.;
+    helptranslate.overwrite = Gleichnamige Dateien im Zielordner ersetzen?;
     menu.tools.generate = &Generieren...;
     menu.tools.import = &Importieren...;
     menu.tools.settings = &Einstellungen...;

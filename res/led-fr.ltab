@@ -107,6 +107,14 @@ data
     menu.help.about = À &propos...;
     menu.help.showhelp = &Afficher l'aide...;
     menu.tools = O&utils;
+    menu.tools.translatehelp = &Traduire l’aide...;
+    helptranslate.title = Traduire l’aide;
+    helptranslate.source = Choisir le dossier source de l’aide;
+    helptranslate.target = Choisir le dossier de destination;
+    helptranslate.start = Traduire;
+    helptranslate.failed = La traduction de l’aide a échoué.\n\n$ERROR;
+    helptranslate.done = Terminé.;
+    helptranslate.overwrite = Remplacer les fichiers correspondants dans le dossier de destination ?;
     menu.tools.generate = &Générer...;
     menu.tools.import = &Importer...;
     menu.tools.settings = &Paramètres...;

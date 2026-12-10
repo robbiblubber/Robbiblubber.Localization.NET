@@ -30,10 +30,9 @@
 		<main>
 <h1>Extras</h1>
 
-<p class="lead">Das Menü <span class="menu">Extras</span> hilft bei langen Texten und dabei, mehrere Tabellen auf demselben Stand
-zu halten. Die Befehle stehen in Fenstern von Sprachtabellen zur Verfügung.</p>
+<p class="lead">Mit den Tabellenwerkzeugen bearbeiten Sie lange Texte, sortieren Einträge und gleichen Sprachtabellen ab. Einen Ordner mit HTML-Hilfeseiten können Sie aus jedem Dokumentfenster übersetzen.</p>
 
-<p><a href="#generate">Eine Sprachtabelle generieren</a></p>
+<p><a href="#generate">Eine Sprachtabelle generieren</a> · <a href="#translate-help">Einen HTML-Hilfeordner übersetzen</a></p>
 
 <h2>Texteditor</h2>
 
@@ -88,7 +87,7 @@ Vorhandene Zeilen und der Kopf werden nie verändert. Fehlt nichts, teilt Ihnen 
 
 <p><span class="menu">Extras › Generieren...</span> (<kbd>Strg</kbd>+<kbd>G</kbd>) übersetzt die Texte der geöffneten
 Sprachtabelle mit dem konfigurierten Modell. Wenn die KI-Integration ausgeschaltet ist oder die Modelleinstellungen
-unvollständig sind, bietet der Editor an, den Reiter <a href="settings.html#ai">KI-Unterstützung</a> zu öffnen.</p>
+unvollständig sind, bietet der Editor an, den Reiter <a href="settings.html#ai">KI-Unterstützung</a> zu öffnen. Die Ausgangstabelle muss mindestens ein Symbol enthalten.</p>
 
 <ol class="steps">
 	<li>Öffnen Sie die Ausgangstabelle und prüfen Sie das Feld <span class="ui">Sprache</span>, zum Beispiel <code>en</code>.</li>
@@ -114,6 +113,18 @@ liefern Sie beide Tabellen mit. Fehlende Einträge im Patch kommen dann aus der 
 		Einträgen der Quelltext. Im Patch fehlen sie, damit die Basissprache ihre Texte liefert. Prüfen Sie die betroffenen
 		Einträge vor der Verwendung.</p>
 </div>
+
+<h2 id="translate-help">Hilfe übersetzen</h2>
+
+<p><span class="menu">Extras › Hilfe übersetzen...</span> (<kbd>Strg</kbd>+<kbd>T</kbd>)</p>
+<ol class="steps">
+	<li>Wählen Sie als Quelle den Hilfeordner einer Sprache, etwa <code>help/en</code>. Tragen Sie einen separaten Zielordner wie <code>help/de</code> ein oder wählen Sie ihn über die Schaltfläche neben dem Pfad. Keiner der beiden Ordner darf im anderen liegen.</li>
+	<li>Wählen Sie die Zielsprache oder geben Sie einen Sprachcode wie <code>de-AT</code> ein. Der Editor verwendet das in den <a href="settings.html#ai">KI-Einstellungen</a> gewählte Modell. Klicken Sie auf <span class="ui">Übersetzen</span>.</li>
+</ol>
+
+<p>Der Editor übersetzt auch <code>.html</code>- und <code>.htm</code>-Seiten in Unterordnern. Er übersetzt Fließtext, Seitentitel und Bildbeschreibungen, behält Codebeispiele und Tastenkürzel bei und kopiert Begleitdateien wie Stylesheets und Bilder.</p>
+<p>Die Statusleiste zeigt die aktuelle Datei, ihre Nummer und den Fortschrittsbalken. Mitkopierte Dateien zählen mit. Sie können den Lauf abbrechen. Der Editor übernimmt die Dateien erst, wenn alle Seiten übersetzt sind. Enthält der Zielordner bereits Einträge, fragt er vor dem Start, ob er gleichnamige Dateien ersetzen darf.</p>
+<p>Bei <span class="ui">Fertig.</span> können Sie auf <span class="ui">Schließen</span> klicken. Das Fenster bleibt offen. Öffnen Sie die Startseite im Zielordner anschließend im Browser, um Texte und Navigation zu prüfen.</p>
 
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Zurück</small>Suchen und Ersetzen</a>

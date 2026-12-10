@@ -30,10 +30,9 @@
 		<main>
 <h1>Alat</h1>
 
-<p class="lead">Menu <span class="menu">Alat</span> membantu Anda dengan teks panjang dan dengan menjaga beberapa tabel tetap
-selaras. Alat-alat ini tersedia di jendela tabel bahasa.</p>
+<p class="lead">Gunakan alat tabel untuk menyunting teks panjang, mengurutkan entri, dan menyelaraskan terjemahan. Anda juga dapat menerjemahkan folder bantuan HTML dari jendela dokumen mana pun.</p>
 
-<p><a href="#generate">Membuat tabel bahasa</a></p>
+<p><a href="#generate">Membuat tabel bahasa</a> · <a href="#translate-help">Menerjemahkan folder bantuan HTML</a></p>
 
 <h2>Editor teks</h2>
 
@@ -87,7 +86,7 @@ memberitahukannya kepada Anda.</p>
 
 <p><span class="menu">Alat › Buat...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) menerjemahkan teks dalam tabel yang terbuka
 menggunakan model yang sudah dikonfigurasi. Jika integrasi AI dimatikan atau pengaturan model belum lengkap, editor
-menawarkan untuk membuka tab <a href="settings.html#ai">Dukungan AI</a>.</p>
+menawarkan untuk membuka tab <a href="settings.html#ai">Dukungan AI</a>. Tabel sumber harus berisi setidaknya satu simbol.</p>
 
 <ol class="steps">
 	<li>Buka tabel sumber dan periksa kolom <span class="ui">Bahasa</span>, misalnya <code>en</code>.</li>
@@ -112,6 +111,18 @@ kedua tabel. Entri yang tidak ada dalam patch akan diambil dari bahasa dasar.</p
 		Patch melewati entri tersebut sehingga teksnya diambil dari bahasa dasar. Periksa entri tersebut sebelum menggunakan
 		hasilnya.</p>
 </div>
+
+<h2 id="translate-help">Terjemahkan Bantuan</h2>
+
+<p><span class="menu">Alat › Terjemahkan Bantuan...</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</p>
+<ol class="steps">
+	<li>Pilih folder bantuan untuk satu bahasa, misalnya <code>help/en</code>. Ketik atau pilih folder tujuan yang terpisah, misalnya <code>help/id</code>. Folder sumber dan folder tujuan tidak boleh berada di dalam satu sama lain.</li>
+	<li>Pilih bahasa sasaran atau ketik kode seperti <code>id</code>. Editor menggunakan model yang dipilih di <a href="settings.html#ai">pengaturan AI</a>. Klik <span class="ui">Terjemahkan</span>.</li>
+</ol>
+
+<p>Editor menerjemahkan halaman <code>.html</code> dan <code>.htm</code> hingga ke subfolder. Teks, judul halaman, dan deskripsi gambar diterjemahkan, sedangkan contoh kode dan pintasan keyboard tetap seperti aslinya. Editor juga menyalin berkas pendukung seperti lembar gaya dan gambar.</p>
+<p>Bilah status menampilkan berkas yang sedang diproses, nomor urutnya, dan bilah kemajuan. Jumlah berkas mencakup berkas yang disalin. Anda dapat membatalkan proses yang sedang berjalan. Editor menyelesaikan terjemahan semua halaman sebelum mengganti berkas tujuan. Jika folder tujuan sudah berisi berkas atau folder, editor meminta konfirmasi saat proses dimulai.</p>
+<p>Saat status menunjukkan <span class="ui">Selesai.</span>, Anda dapat mengeklik <span class="ui">Tutup</span>. Jendela tetap terbuka. Buka halaman awal dari folder tujuan di peramban untuk memeriksa teks dan navigasi.</p>
 
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Sebelumnya</small>Cari dan ganti</a>

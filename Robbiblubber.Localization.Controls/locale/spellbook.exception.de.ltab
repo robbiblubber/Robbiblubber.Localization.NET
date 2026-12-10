@@ -1,0 +1,26 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.exception;
+    lang = de;
+    name = spellbook.exception.de;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    exception.continue = &Weiter;
+    exception.copy = &Kopieren;
+    exception.details = &Details;
+    exception.exit = &Beenden;
+    exception.fatal = Die Anwendung kann nicht fortgesetzt werden und wird beendet.;
+    exception.hint = Sie können weiterarbeiten. Speichern Sie zur Sicherheit Ihre Arbeit und starten Sie die Anwendung neu.;
+    exception.log = Der Fehler wurde ins Protokoll geschrieben:;
+    exception.message = Ein unerwarteter Fehler ist aufgetreten.;
+    exception.report = Fehler &melden…;
+    exception.title = Fehler;
+}

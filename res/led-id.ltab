@@ -107,6 +107,14 @@ data
     menu.help.about = &Tentang...;
     menu.help.showhelp = Tampilkan &Bantuan...;
     menu.tools = &Alat;
+    menu.tools.translatehelp = Terjemahkan &Bantuan...;
+    helptranslate.title = Terjemahkan Bantuan;
+    helptranslate.source = Pilih folder sumber bantuan;
+    helptranslate.target = Pilih folder tujuan;
+    helptranslate.start = Terjemahkan;
+    helptranslate.failed = Penerjemahan bantuan gagal.\n\n$ERROR;
+    helptranslate.done = Selesai.;
+    helptranslate.overwrite = Timpa berkas yang sesuai di folder tujuan?;
     menu.tools.generate = &Buat...;
     menu.tools.import = &Impor...;
     menu.tools.settings = &Pengaturan...;

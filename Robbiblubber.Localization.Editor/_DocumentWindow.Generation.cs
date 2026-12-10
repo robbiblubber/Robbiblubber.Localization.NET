@@ -51,6 +51,27 @@ internal partial class _DocumentWindow
 	}
 
 
+	/// <summary>Obtains the configured model and offers to configure it when needed.</summary>
+	/// <param name="caption">Command caption.</param>
+	/// <returns>Returns the selected model or NULL after cancellation.</returns>
+	private ModelConfiguration? _SelectGenerationModel(string caption)
+	{
+		if(!_TryReadGenerationModel(out ModelConfiguration? model)) { return null; }
+		if(model == null)
+		{
+			string text = _Settings._EnableAiSupport
+				? "led:generate.notconfigured".LookUp("AI is not configured in the selected settings. Configure it now?")
+				: "led:generate.disabled".LookUp("AI support is disabled. Configure it now?");
+			if(ThemedMessageBox.Show(this, text, caption,
+									 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { return null; }
+
+			using _SettingsWindow settings = new(true);
+			if(settings.ShowDialog(this) != DialogResult.OK || !_TryReadGenerationModel(out model) || model == null) { return null; }
+		}
+		return model;
+	}
+
+
 
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	// event handlers                                                                                                   //
@@ -61,24 +82,26 @@ internal partial class _DocumentWindow
 	/// <param name="e">Event arguments.</param>
 	private void _MenuToolsGenerate_Click(object? sender, EventArgs e)
 	{
-		if(_Document is not _TableDocument table || !_Commit() || !table.HasSymbols ||
-		   !_TryReadGenerationModel(out ModelConfiguration? model)) { return; }
-		if(model == null)
-		{
-			string text = _Settings._EnableAiSupport
-				? "led:generate.notconfigured".LookUp("AI is not configured in the selected settings. Configure it now?")
-				: "led:generate.disabled".LookUp("AI support is disabled. Configure it now?");
-			if(ThemedMessageBox.Show(this, text, "led:generate.title".LookUp("Generate Language Table"),
-									 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { return; }
-
-			using _SettingsWindow settings = new(true);
-			if(settings.ShowDialog(this) != DialogResult.OK || !_TryReadGenerationModel(out model) || model == null) { return; }
-		}
+		if(_Document is not _TableDocument table || !_Commit() || !table.HasSymbols) { return; }
+		ModelConfiguration? model = _SelectGenerationModel("led:generate.title".LookUp("Generate Language Table"));
+		if(model == null) { return; }
 
 		using _GenerateWindow window = new(new LocaleGenerator(model), table.ToTable());
 		if(window.ShowDialog(this) == DialogResult.OK && window._Table is { } result)
 		{
 			_Program._Context.ShowForm(new _LanguageTableWindow(new _TableDocument(result), this));
 		}
+	}
+
+	/// <summary>Opens the help folder translation command.</summary>
+	/// <param name="sender">Sender.</param>
+	/// <param name="e">Event arguments.</param>
+	private void _MenuToolsTranslateHelp_Click(object? sender, EventArgs e)
+	{
+		ModelConfiguration? model = _SelectGenerationModel("led:helptranslate.title".LookUp("Translate Help"));
+		if(model == null) { return; }
+
+		using _GenerateWindow window = new(model);
+		window.ShowDialog(this);
 	}
 }

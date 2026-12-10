@@ -33,7 +33,7 @@ settings scope, password protection and which data is sent to the provider.
 
 ## Generating tables and regional patches
 
-Open the source table and choose **Tools › Generate…** or press **Ctrl+G**.
+Open a source table containing at least one symbol and choose **Tools › Generate…** or press **Ctrl+G**.
 Select a language or enter a code such as `de-AT`. The result opens as a
 new, unsaved table for review. For a regional variant of the source locale,
 such as `de-CH` from `de`, the editor can generate a patch containing just
@@ -47,6 +47,20 @@ The language picker displays names in the editor’s interface language. Its
 display names come from Unicode CLDR 48 via ICU and are shipped as separate
 `led.languages.<language>.ltab` tables. See the [Unicode license notice](../res/led.languages.license.txt).
 
+## Translating an HTML help folder
+
+Choose **Tools › Translate Help...** (**Ctrl+T**) from any document window.
+Select the source folder for one language, a separate destination folder and
+the target language. For example, translate `help/en` into `help/de` with
+target language `de`. The two folders must be separate directory trees.
+
+Click **Translate** to process HTML pages and copy accompanying files,
+including subfolders. The status bar shows the current filename and progress
+through all files. If the destination already contains entries, the editor
+asks before the run whether matching files may be replaced. On success the
+dialog stays open and displays **Done.** Open the translated start page in a
+browser to review the result. See the [help translation guide](help/en/tools.html#translate-help).
+
 ## Building and distributing
 
 The editor targets .NET 8 and .NET 10 on Windows. Keep the output's
@@ -55,7 +69,8 @@ shipped editor tables from `res/led.<language>.ltab`. The corresponding
 hyphenated files under `res` are available for embedding with MSBuild.
 
 The editor uses [Localization Generation](../Robbiblubber.Localization.Generation/readme.md)
-for translations. Keep the Copilot runtime files with the application for
+for language tables and regional patches. For HTML help, the editor uses
+HtmlAgilityPack and the selected provider’s chat client. Keep the Copilot runtime files with the application for
 distributions that support GitHub Copilot.
 
 The software is provided under the [MIT license](../Robbiblubber.Localization/license.txt).

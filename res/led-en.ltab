@@ -107,6 +107,14 @@ data
     menu.help.about = &About...;
     menu.help.showhelp = Show &Help...;
     menu.tools = &Tools;
+    menu.tools.translatehelp = Translate &Help...;
+    helptranslate.title = Translate Help;
+    helptranslate.source = Choose the source help folder;
+    helptranslate.target = Choose the destination folder;
+    helptranslate.start = Translate;
+    helptranslate.failed = Help translation failed.\n\n$ERROR;
+    helptranslate.done = Done.;
+    helptranslate.overwrite = Replace matching files in the destination folder?;
     menu.tools.generate = &Generate...;
     menu.tools.import = &Import...;
     menu.tools.settings = &Settings...;

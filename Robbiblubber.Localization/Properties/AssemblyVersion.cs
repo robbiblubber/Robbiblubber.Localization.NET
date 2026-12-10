@@ -8,5 +8,5 @@
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-[assembly: AssemblyVersion("2.4.28")]
-[assembly: AssemblyFileVersion("2.4.28")]
+[assembly: AssemblyVersion("2.4.29")]
+[assembly: AssemblyFileVersion("2.4.29")]

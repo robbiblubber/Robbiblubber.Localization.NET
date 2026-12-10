@@ -30,10 +30,9 @@
 		<main>
 <h1>Tools</h1>
 
-<p class="lead">The <span class="menu">Tools</span> menu helps with long texts and with keeping several tables in step. The tools
-are available in language table windows.</p>
+<p class="lead">Use the table tools to edit long texts, sort entries and keep translations in sync. You can also translate a folder of HTML help from any document window.</p>
 
-<p><a href="#generate">Generate a language table</a></p>
+<p><a href="#generate">Generate a language table</a> · <a href="#translate-help">Translate an HTML help folder</a></p>
 
 <h2>Text editor</h2>
 
@@ -86,7 +85,7 @@ new. Existing rows and the header are never changed. If nothing is missing, the 
 
 <p><span class="menu">Tools › Generate...</span> (<kbd>Ctrl</kbd>+<kbd>G</kbd>) uses the configured model to translate the
 texts of the open language table. If AI is off or the model settings are incomplete, the editor offers to open
-<a href="settings.html#ai">AI Support</a>.</p>
+<a href="settings.html#ai">AI Support</a>. The source table must contain at least one symbol.</p>
 
 <ol class="steps">
 	<li>Open the source table and check its <span class="ui">Locale</span> field, for example <code>en</code>.</li>
@@ -108,6 +107,18 @@ omitted from the patch are then taken from the base locale.</p>
 	<p>If Ollama still cannot translate or adapt individual entries after a retry, the editor shows how many entries are affected, lists up to ten symbols and opens the available result. A full table keeps the source text for those entries. A patch leaves those entries out
 		so the base locale supplies their texts. Review the affected entries before using the result.</p>
 </div>
+
+<h2 id="translate-help">Translate Help</h2>
+
+<p><span class="menu">Tools › Translate Help...</span> (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</p>
+<ol class="steps">
+	<li>Choose the source folder containing the help for one language, for example <code>help/en</code>. Enter or browse to a separate destination such as <code>help/de</code>. Neither folder may contain the other.</li>
+	<li>Select the target language or enter a code such as <code>de-AT</code>. The editor uses the model selected in the <a href="settings.html#ai">AI settings</a>. Click <span class="ui">Translate</span>.</li>
+</ol>
+
+<p>The editor translates <code>.html</code> and <code>.htm</code> pages in subfolders too. It translates prose, page titles and image descriptions, preserves code examples and keyboard shortcuts, and copies accompanying files such as CSS and images.</p>
+<p>The status bar shows the current file, its position in the file list and a progress bar. Copied assets count towards the total. You can cancel during the run. The editor finishes translating all pages before replacing destination files. It asks for confirmation if the destination folder already contains entries.</p>
+<p>When the status reads <span class="ui">Done.</span>, you can click <span class="ui">Close</span>. The window stays open. Open the destination’s start page in a browser to review the text and navigation.</p>
 
 			<div class="pager">
 				<a class="prev" href="find.html"><small>Previous</small>Find and replace</a>
