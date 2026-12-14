@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robbiblubber.Util.LocalOlla
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robbiblubber.Util.LanguageModels.Controls", "..\Robbiblubber.Util.NET\Robbiblubber.Util.LanguageModels.Controls\Robbiblubber.Util.LanguageModels.Controls.csproj", "{A7EA179F-6657-45E3-8D25-FD75A259FF63}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Robbiblubber.Localization.Cli", "Robbiblubber.Localization.Cli\Robbiblubber.Localization.Cli.csproj", "{7ECCC05D-0C6E-4467-87E1-885AC5740D94}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Robbiblubber.Localization.Generation", "Robbiblubber.Localization.Generation\Robbiblubber.Localization.Generation.csproj", "{3F899099-D343-43FE-92D9-FA1B47105913}"
 EndProject
 Global
@@ -37,9 +39,13 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7ECCC05D-0C6E-4467-87E1-885AC5740D94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3F899099-D343-43FE-92D9-FA1B47105913}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7ECCC05D-0C6E-4467-87E1-885AC5740D94}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3F899099-D343-43FE-92D9-FA1B47105913}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7ECCC05D-0C6E-4467-87E1-885AC5740D94}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3F899099-D343-43FE-92D9-FA1B47105913}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7ECCC05D-0C6E-4467-87E1-885AC5740D94}.Release|Any CPU.Build.0 = Release|Any CPU
 		{3F899099-D343-43FE-92D9-FA1B47105913}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2F76D57E-8A39-46D1-BF90-716E52E97419}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2F76D57E-8A39-46D1-BF90-716E52E97419}.Debug|Any CPU.Build.0 = Debug|Any CPU
