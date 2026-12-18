@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -15,14 +15,14 @@
     <Product>robbiblubber.org Localization Library</Product>
     <Description>The robbiblubber.org Localization Controls Library localizes Windows Forms user interfaces.</Description>
     <Copyright>© 2026 robbiblubber.org</Copyright>
-    <PackageProjectUrl>https://bitbucket.org/robbiblubber/robbiblubber.localization.net/</PackageProjectUrl>
+    <PackageProjectUrl>https://robbiblubber.org/en/projects/localization/</PackageProjectUrl>
     <PackageIcon>nuget_robbiblubber.png</PackageIcon>
-    <RepositoryUrl>https://bitbucket.org/robbiblubber/robbiblubber.localization.net/</RepositoryUrl>
+    <RepositoryUrl>https://github.com/robbiblubber/Robbiblubber.Localization.NET</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>locale, localization, winforms</PackageTags>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseFile>license.txt</PackageLicenseFile>
-    <Version>2.4.6</Version>
+    <Version>2.5.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -66,124 +66,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="locale\spellbook.colordialog.de.ltab">
+    <!-- The package path names the file: with a folder as package path, NuGet writes the folder twice into the content file entry
+         (contentFiles/any/any/locale//locale/...), and the files are not copied to the output of the application. -->
+    <None Update="locale\spellbook.*.ltab">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.colordialog.en.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.colordialog.fr.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.colordialog.id.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeselector.de.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeselector.en.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeselector.fr.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeselector.id.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.exception.de.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.exception.en.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.exception.fr.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.exception.id.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.msgbox.de.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.msgbox.en.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.msgbox.fr.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.msgbox.id.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeeditor.de.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeeditor.en.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeeditor.fr.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
-      <PackageCopyToOutput>True</PackageCopyToOutput>
-    </None>
-    <None Update="locale\spellbook.themeeditor.id.ltab">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Pack>True</Pack>
-      <PackagePath>contentFiles\any\any\locale\</PackagePath>
+      <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>
       <PackageCopyToOutput>True</PackageCopyToOutput>
     </None>
   </ItemGroup>

@@ -1,0 +1,40 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.eto;
+    lang = id;
+    name = spellbook.eto.id;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    eto.about = Tentang;
+    eto.alt = Alt;
+    eto.apply = Terapkan;
+    eto.cancel = Batal;
+    eto.credits = Kredit;
+    eto.ctrl = Ctrl;
+    eto.designers = Desainer:;
+    eto.developers = Pengembang:;
+    eto.documenters = Dokumentasi:;
+    eto.error = Kesalahan;
+    eto.file = &Berkas;
+    eto.font_family = Jenis huruf;
+    eto.font_style = Gaya huruf;
+    eto.help = Ba&ntuan;
+    eto.hex = Hex:;
+    eto.license = Lisensi;
+    eto.no = &Tidak;
+    eto.ok = OK;
+    eto.preview = Pratinjau:;
+    eto.print_preview = Pratinjau Cetak;
+    eto.select_color = Pilih Warna;
+    eto.shift = Shift;
+    eto.size = Ukuran;
+    eto.yes = &Ya;
+}

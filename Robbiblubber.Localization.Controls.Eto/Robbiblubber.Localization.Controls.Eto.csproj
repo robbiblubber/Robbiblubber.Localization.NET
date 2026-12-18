@@ -1,0 +1,75 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Robbiblubber.Localization.Controls</RootNamespace>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>robbiblubber.org Localization Controls Library for Eto.Forms</Title>
+    <Authors>Alexander Lang</Authors>
+    <Company>robbiblubber.org</Company>
+    <Product>robbiblubber.org Localization Library</Product>
+    <Description>The robbiblubber.org Localization Controls Library for Eto.Forms localizes cross-platform user interfaces.</Description>
+    <Copyright>© 2026 robbiblubber.org</Copyright>
+    <PackageProjectUrl>https://robbiblubber.org/en/projects/localization/</PackageProjectUrl>
+    <PackageIcon>nuget_robbiblubber.png</PackageIcon>
+    <RepositoryUrl>https://github.com/robbiblubber/Robbiblubber.Localization.NET</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>locale, localization, eto</PackageTags>
+    <PackageReadmeFile>readme.md</PackageReadmeFile>
+    <PackageLicenseFile>license.txt</PackageLicenseFile>
+    <Version>2.5.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Robbiblubber.Localization\Properties\AssemblyVersion.cs" Link="Properties\AssemblyVersion.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Robbiblubber.Spellbook.NET\Robbiblubber.Spellbook.Controls.Eto\Robbiblubber.Spellbook.Controls.Eto.csproj" />
+    <ProjectReference Include="..\Robbiblubber.Localization\Robbiblubber.Localization.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="license.txt">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="readme.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="nuget_robbiblubber.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\lunk.png" />
+    <None Remove="Resources\sunk.png" />
+    <EmbeddedResource Include="Resources\lunk.png" />
+    <EmbeddedResource Include="Resources\sunk.png" />
+  </ItemGroup>
+
+  <!-- The tables of the message box and the exception dialog are shared with the Windows Forms library; the tables of the Eto texts are our own. -->
+  <ItemGroup>
+    <None Include="..\Robbiblubber.Localization.Controls\locale\spellbook.msgbox.*.ltab;..\Robbiblubber.Localization.Controls\locale\spellbook.exception.*.ltab" Link="locale\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+    <None Update="locale\spellbook.eto.*.ltab;locale\spellbook.editcommands.*.ltab">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>
+      <PackageCopyToOutput>True</PackageCopyToOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

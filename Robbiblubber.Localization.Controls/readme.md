@@ -1,18 +1,45 @@
-﻿# robbiblubber.org Localization Controls Library
+# Localization Controls Library
+
+Localizes Windows Forms user interfaces with the locales and language tables
+of the Localization Library on .NET 10 (Windows).
+
+[![NuGet](https://img.shields.io/nuget/v/Robbiblubber.Localization.Controls)](https://www.nuget.org/packages/Robbiblubber.Localization.Controls)
+[![Downloads](https://img.shields.io/nuget/dt/Robbiblubber.Localization.Controls)](https://www.nuget.org/packages/Robbiblubber.Localization.Controls)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization.Controls/license.txt)
+
+[Website](https://robbiblubber.org/en/projects/localization/) ·
+[Repository](https://github.com/robbiblubber/Robbiblubber.Localization.NET) ·
+[Issues](https://github.com/robbiblubber/Robbiblubber.Localization.NET/issues)
+
+
+## Quick start
+
+```
+dotnet add package Robbiblubber.Localization.Controls
+```
+
+Add a `LocaleProvider` to a form in the designer and set the `LocaleSymbol`
+property of the controls. In code, connect the Spellbook dialogs once at the
+start of the application:
+
+```csharp
+using Robbiblubber.Localization;
+using Robbiblubber.Localization.Controls;
+
+SpellbookLocalization.Enable();
+Locale.Current = Locale.Locales["de"];
+```
+
+**Contents:** [Components](#components) · [Items and extensions](#items-and-extensions) ·
+[Spellbook dialogs](#spellbook-dialogs) · [Related packages](#related-packages)
+
+
+## Overview
 
 The robbiblubber.org Localization Controls Library localizes Windows Forms user
 interfaces with the locales and language tables of the robbiblubber.org
 Localization Library. The components are added to a form in the designer and
 attach locale symbols to the existing controls.
-
-The library targets .NET 8 and .NET 10 on Windows.
-
-The repository can be found at https://github.com/robbiblubber/Robbiblubber.Localization.NET.
-For general information see http://robbiblubber.org/.
-
-The robbiblubber.org Localization Controls Library is provided under the MIT
-license and may be used without restrictions under the conditions of this
-license agreement.
 
 
 ## Components
@@ -66,3 +93,18 @@ own `Locale.Sources` includes this directory. Other locales are added with
 tables with the prefix `spellbook`. Texts set explicitly in
 `ThemedMessageBoxTexts`, `ThemedColorDialogTexts`, `ThemeEditorTexts` or
 `ThemeSelectorTexts` win over the localization.
+
+
+## Related packages
+
+| Package                                                                                                      | Purpose                                         |
+|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
+| [`Robbiblubber.Localization`](https://www.nuget.org/packages/Robbiblubber.Localization)                      | Locale definitions and language tables          |
+| [`Robbiblubber.Localization.Controls`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls)   | Localization of Windows Forms user interfaces (this package) |
+| [`Robbiblubber.Localization.Controls.Eto`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls.Eto) | Localization of Eto.Forms user interfaces  |
+| [`Robbiblubber.Spellbook.Controls`](https://www.nuget.org/packages/Robbiblubber.Spellbook.Controls)         | Windows Forms controls                          |
+
+
+## License
+
+[MIT](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization.Controls/license.txt)

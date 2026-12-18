@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyDescription("robbiblubber.org Localization Library")]
 [assembly: AssemblyConfiguration("")]
 
+[assembly: InternalsVisibleTo("Robbiblubber.Localization.Controls.Eto.UnitTests")]
 [assembly: InternalsVisibleTo("Robbiblubber.Localization.UnitTests")]
 [assembly: ComVisible(false)]
 

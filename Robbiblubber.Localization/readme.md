@@ -1,16 +1,42 @@
-﻿# robbiblubber.org Localization Library
+# Localization Library
+
+Locale definitions, language tables and text lookup for applications on
+.NET 10. No platform-dependent code.
+
+[![NuGet](https://img.shields.io/nuget/v/Robbiblubber.Localization)](https://www.nuget.org/packages/Robbiblubber.Localization)
+[![Downloads](https://img.shields.io/nuget/dt/Robbiblubber.Localization)](https://www.nuget.org/packages/Robbiblubber.Localization)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization/license.txt)
+
+[Website](https://robbiblubber.org/en/projects/localization/) ·
+[Repository](https://github.com/robbiblubber/Robbiblubber.Localization.NET) ·
+[Issues](https://github.com/robbiblubber/Robbiblubber.Localization.NET/issues)
+
+
+## Quick start
+
+```
+dotnet add package Robbiblubber.Localization
+```
+
+```csharp
+using Robbiblubber.Localization;
+
+Locale.Current = Locale.Locales["de"];
+
+string save = "app:mw.save".LookUp("Save");
+string info = "app:mw.saved".LookUp("$NAME has been saved.", ("NAME", fileName));
+```
+
+**Contents:** [Usage](#usage) · [Locales and language tables](#locales-and-language-tables) ·
+[Sources](#sources) · [Embedded tables](#embedded-tables) · [Tools](#tools) ·
+[Related packages](#related-packages)
+
+
+## Overview
 
 The robbiblubber.org Localization Library provides locale definitions and
-language tables for applications. The library targets .NET 8 and .NET 10 and
-contains no platform-dependent code; Windows Forms support is provided by the
-Localization Controls Library.
-
-The repository can be found at https://github.com/robbiblubber/Robbiblubber.Localization.NET.
-For general information see http://robbiblubber.org/.
-
-The robbiblubber.org Localization Library and tools are provided under the MIT
-license and may be used without restrictions under the conditions of this
-license agreement.
+language tables for applications. Windows Forms and Eto.Forms support is
+provided by the Localization Controls Libraries.
 
 
 ## Usage
@@ -64,18 +90,18 @@ version = 3.0;
 
 header
 {
-    key = lt.app;
-    lang = de;
-    name = app.de;
-    prefixes = app;
-    version = 1.0;
-    author = robbiblubber.org;
+	key = lt.app;
+	lang = de;
+	name = app.de;
+	prefixes = app;
+	version = 1.0;
+	author = robbiblubber.org;
 }
 
 data
 {
-    mw.save = Speichern;
-    mw.saved = $NAME wurde gespeichert.;
+	mw.save = Speichern;
+	mw.saved = $NAME wurde gespeichert.;
 }
 ```
 
@@ -137,4 +163,23 @@ culture name before the extension (for example `app-fr.ltab`).
 - **Locale Definition Build Tool** (`bloc`) creates locale definitions on the
   command line, for example
   `bloc de.locale -k de -n Deutsch -s de16.png -l de32.png`; `bloc --help`
-  shows all options, `bloc -i` starts an interactive mode.
+  shows all options, `bloc -i` starts an interactive mode. See the
+  [tool](../Robbiblubber.Localization.Builder/readme.md).
+- **Language Table Tool** (`ltab`) lists, completes and generates language
+  tables on the command line. See the
+  [tool](../Robbiblubber.Localization.Cli/readme.md).
+
+
+## Related packages
+
+| Package                                                                                                      | Purpose                                         |
+|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
+| [`Robbiblubber.Localization`](https://www.nuget.org/packages/Robbiblubber.Localization)                      | Locale definitions and language tables (this package) |
+| [`Robbiblubber.Localization.Controls`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls)   | Localization of Windows Forms user interfaces   |
+| [`Robbiblubber.Localization.Controls.Eto`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls.Eto) | Localization of Eto.Forms user interfaces  |
+| [`Robbiblubber.Spellbook`](https://www.nuget.org/packages/Robbiblubber.Spellbook)                            | Core: ddn, encoding, hashing, encryption, utilities |
+
+
+## License
+
+[MIT](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization/license.txt)

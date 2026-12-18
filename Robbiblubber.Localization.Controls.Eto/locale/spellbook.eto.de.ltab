@@ -1,0 +1,40 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.eto;
+    lang = de;
+    name = spellbook.eto.de;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    eto.about = Info;
+    eto.alt = Alt;
+    eto.apply = Übernehmen;
+    eto.cancel = Abbrechen;
+    eto.credits = Mitwirkende;
+    eto.ctrl = Strg;
+    eto.designers = Design:;
+    eto.developers = Entwicklung:;
+    eto.documenters = Dokumentation:;
+    eto.error = Fehler;
+    eto.file = &Datei;
+    eto.font_family = Schriftart;
+    eto.font_style = Schriftschnitt;
+    eto.help = &Hilfe;
+    eto.hex = Hex:;
+    eto.license = Lizenz;
+    eto.no = &Nein;
+    eto.ok = OK;
+    eto.preview = Vorschau:;
+    eto.print_preview = Druckvorschau;
+    eto.select_color = Farbe auswählen;
+    eto.shift = Umschalt;
+    eto.size = Größe;
+    eto.yes = &Ja;
+}

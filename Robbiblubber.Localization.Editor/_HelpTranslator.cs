@@ -49,12 +49,12 @@ internal static class _HelpTranslator
 
 		if(node is HtmlTextNode text)
 		{
-			_Add(text.Text, node.ParentNode, m => text.Text = m, parts);
+			_Add(text.Text, node.ParentNode ?? node, m => text.Text = m, parts);
 			return;
 		}
 		foreach(HtmlAttribute i in node.Attributes.Where(m => m.Name is "title" or "alt" or "aria-label" or "placeholder"))
 		{
-			_Add(i.Value, node, m => { i.QuoteType = AttributeValueQuote.DoubleQuote; i.Value = m; }, parts);
+			_Add(i.Value ?? string.Empty, node, m => { i.QuoteType = AttributeValueQuote.DoubleQuote; i.Value = m; }, parts);
 		}
 		foreach(HtmlNode i in node.ChildNodes) { _Collect(i, parts); }
 	}

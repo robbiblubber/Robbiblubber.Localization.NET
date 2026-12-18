@@ -1,10 +1,36 @@
-# robbiblubber.org Localization Editor
+# Localization Editor
 
-The Localization Editor (`led`) is a Windows Forms application for editing
-language tables (`.ltab`, `.cltab`) and locale definitions (`.locale`).
-It supports search and replace, a text editor for multiline entries, sorting
-and importing missing entries from another table. The user interface and
-offline help are available in English, German, French and Indonesian.
+Windows Forms application (`led`) for editing language tables and locale
+definitions on .NET 10 (Windows).
+
+[Website](https://robbiblubber.org/en/projects/localization/) ·
+[Repository](https://github.com/robbiblubber/Robbiblubber.Localization.NET) ·
+[Issues](https://github.com/robbiblubber/Robbiblubber.Localization.NET/issues)
+
+
+## Quick start
+
+```
+dotnet run --project Robbiblubber.Localization.Editor
+```
+
+Open an existing table or create one with **File › New › Table**. Press **F1**
+for context help.
+
+**Contents:** [Usage](#usage) · [AI Support](#ai-support) ·
+[Generating tables and regional patches](#generating-tables-and-regional-patches) ·
+[Translating an HTML help folder](#translating-an-html-help-folder) ·
+[Building and distributing](#building-and-distributing) · [Related projects](#related-projects)
+
+
+## Overview
+
+The Localization Editor (`led`) edits language tables (`.ltab`, `.cltab`) and
+locale definitions (`.locale`). It supports search and replace, a text editor
+for multiline entries, sorting and importing missing entries from another
+table. The user interface and offline help are available in English, German,
+French and Indonesian.
+
 
 ## Usage
 
@@ -16,6 +42,7 @@ language table formats can be edited in the same window.
 Press **F1** for context help. Start pages are available in
 [English](help/en/index.html), [Deutsch](help/de/index.html),
 [Français](help/fr/index.html) and [Bahasa Indonesia](help/id/index.html).
+
 
 ## AI Support
 
@@ -30,6 +57,7 @@ prepares the selected model, including starting or installing Ollama and
 downloading the model when needed. The
 [AI Support help](help/en/settings.html#ai) covers the provider fields,
 settings scope, password protection and which data is sent to the provider.
+
 
 ## Generating tables and regional patches
 
@@ -47,6 +75,7 @@ The language picker displays names in the editor’s interface language. Its
 display names come from Unicode CLDR 48 via ICU and are shipped as separate
 `led.languages.<language>.ltab` tables. See the [Unicode license notice](../res/led.languages.license.txt).
 
+
 ## Translating an HTML help folder
 
 Choose **Tools › Translate Help...** (**Ctrl+T**) from any document window.
@@ -61,16 +90,30 @@ asks before the run whether matching files may be replaced. On success the
 dialog stays open and displays **Done.** Open the translated start page in a
 browser to review the result. See the [help translation guide](help/en/tools.html#translate-help).
 
+
 ## Building and distributing
 
-The editor targets .NET 8 and .NET 10 on Windows. Keep the output's
-`help` and `locale` directories beside `led.exe`. The project copies the
-shipped editor tables from `res/led.<language>.ltab`. The corresponding
-hyphenated files under `res` are available for embedding with MSBuild.
+Keep the output's `help` and `locale` directories beside `led.exe`. The
+project copies the shipped editor tables from `res/led.<language>.ltab`. The
+corresponding hyphenated files under `res` are available for embedding with
+MSBuild.
 
 The editor uses [Localization Generation](../Robbiblubber.Localization.Generation/readme.md)
 for language tables and regional patches. For HTML help, the editor uses
-HtmlAgilityPack and the selected provider’s chat client. Keep the Copilot runtime files with the application for
-distributions that support GitHub Copilot.
+HtmlAgilityPack and the selected provider’s chat client. Keep the Copilot
+runtime files with the application for distributions that support GitHub
+Copilot.
 
-The software is provided under the [MIT license](../Robbiblubber.Localization/license.txt).
+
+## Related projects
+
+| Project                                                                           | Purpose                                      |
+|-----------------------------------------------------------------------------------|----------------------------------------------|
+| [`Robbiblubber.Localization`](../Robbiblubber.Localization)                       | Locale definitions and language tables       |
+| [`Robbiblubber.Localization.Generation`](../Robbiblubber.Localization.Generation) | Translates language tables with a language model |
+| [`Robbiblubber.Localization.Builder`](../Robbiblubber.Localization.Builder)       | Command line tool for locale definitions     |
+
+
+## License
+
+[MIT](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization/license.txt)

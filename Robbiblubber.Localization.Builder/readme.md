@@ -1,9 +1,28 @@
-# robbiblubber.org Locale Definition Build Tool
+# Locale Definition Build Tool
+
+Creates and inspects `.locale` files from the command line (`bloc`) on
+.NET 10.
+
+[Website](https://robbiblubber.org/en/projects/localization/) ·
+[Repository](https://github.com/robbiblubber/Robbiblubber.Localization.NET) ·
+[Issues](https://github.com/robbiblubber/Robbiblubber.Localization.NET/issues)
+
+
+## Quick start
+
+```sh
+bloc de.locale -k de -n Deutsch -s de16.png -l de32.png
+```
+
+**Contents:** [Overview](#overview) · [Usage](#usage) · [Related projects](#related-projects)
+
+
+## Overview
 
 The Locale Definition Build Tool (`bloc`) creates and inspects `.locale`
-files from the command line. A locale definition sets the locale key, display
-name, base locale, reading direction and icons. The tool targets .NET 8 and
-.NET 10.
+files. A locale definition sets the locale key, display name, base locale,
+reading direction and icons.
+
 
 ## Usage
 
@@ -24,4 +43,16 @@ to create or update the matching language tables. The
 [locale definition help](../Robbiblubber.Localization.Editor/help/en/definitions.html)
 explains the fields and icon sizes.
 
-The software is provided under the [MIT license](../Robbiblubber.Localization/license.txt).
+
+## Related projects
+
+| Project                                                                         | Purpose                                      |
+|---------------------------------------------------------------------------------|----------------------------------------------|
+| [`Robbiblubber.Localization`](../Robbiblubber.Localization)                     | Locale definitions and language tables       |
+| [`Robbiblubber.Localization.Editor`](../Robbiblubber.Localization.Editor)       | Editor for language tables and locale definitions |
+| [`Robbiblubber.Localization.Cli`](../Robbiblubber.Localization.Cli)             | Command line tool for language tables        |
+
+
+## License
+
+[MIT](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization/license.txt)
