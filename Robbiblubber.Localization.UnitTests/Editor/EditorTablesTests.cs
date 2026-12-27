@@ -25,11 +25,12 @@ public class EditorTablesTests
 
 	/// <summary>Loads the tables of the editor from the directory locale.</summary>
 	/// <returns>Returns the tables by locale key.</returns>
+	/// <remarks>The tables with the names of the languages (led.languages.*.ltab) are a family of their own.</remarks>
 	private static Dictionary<string, LanguageTable> _LoadTables()
 	{
 		Dictionary<string, LanguageTable> rval = new();
 
-		foreach(string i in Directory.GetFiles(_GetLocaleDirectory(), "led.*.ltab"))
+		foreach(string i in Directory.GetFiles(_GetLocaleDirectory(), "led.*.ltab").Where(m => !Path.GetFileName(m).StartsWith("led.languages.")))
 		{
 			LanguageTable t = LanguageTable.Load(i);
 			rval.Add(t.LocaleKey, t);
