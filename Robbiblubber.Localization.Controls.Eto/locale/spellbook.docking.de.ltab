@@ -1,0 +1,29 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.docking;
+    lang = de;
+    name = spellbook.docking.de;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    docking.autohide = Automatisch ausblenden;
+    docking.close = Schließen;
+    docking.closeall = Alle schließen;
+    docking.closeothers = Andere schließen;
+    docking.closeright = Rechts davon schließen;
+    docking.dock = Andocken;
+    docking.dockbottom = Unten andocken;
+    docking.dockdocument = Als Dokument andocken;
+    docking.dockleft = Links andocken;
+    docking.dockright = Rechts andocken;
+    docking.docktop = Oben andocken;
+    docking.float = Frei schweben;
+    docking.showall = Alle Registerkarten anzeigen;
+}

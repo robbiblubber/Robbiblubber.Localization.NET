@@ -1,0 +1,29 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.docking;
+    lang = id;
+    name = spellbook.docking.id;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    docking.autohide = Sembunyikan otomatis;
+    docking.close = Tutup;
+    docking.closeall = Tutup semua;
+    docking.closeothers = Tutup yang lain;
+    docking.closeright = Tutup di sebelah kanan;
+    docking.dock = Tambatkan;
+    docking.dockbottom = Tambatkan di bawah;
+    docking.dockdocument = Tambatkan sebagai dokumen;
+    docking.dockleft = Tambatkan di kiri;
+    docking.dockright = Tambatkan di kanan;
+    docking.docktop = Tambatkan di atas;
+    docking.float = Mengambang;
+    docking.showall = Tampilkan semua tab;
+}

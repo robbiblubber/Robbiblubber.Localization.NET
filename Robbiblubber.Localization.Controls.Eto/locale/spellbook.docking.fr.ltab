@@ -1,0 +1,29 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.docking;
+    lang = fr;
+    name = spellbook.docking.fr;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    docking.autohide = Masquer automatiquement;
+    docking.close = Fermer;
+    docking.closeall = Fermer tout;
+    docking.closeothers = Fermer les autres;
+    docking.closeright = Fermer à droite;
+    docking.dock = Ancrer;
+    docking.dockbottom = Ancrer en bas;
+    docking.dockdocument = Ancrer comme document;
+    docking.dockleft = Ancrer à gauche;
+    docking.dockright = Ancrer à droite;
+    docking.docktop = Ancrer en haut;
+    docking.float = Flottant;
+    docking.showall = Afficher tous les onglets;
+}

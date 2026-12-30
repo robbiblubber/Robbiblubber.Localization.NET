@@ -1,44 +1,4 @@
-# Localization Controls Library for Eto.Forms
-
-Localizes cross-platform Eto.Forms user interfaces with the locales and
-language tables of the Localization Library on .NET 10. No platform-dependent
-code.
-
-[![NuGet](https://img.shields.io/nuget/v/Robbiblubber.Localization.Controls.Eto)](https://www.nuget.org/packages/Robbiblubber.Localization.Controls.Eto)
-[![Downloads](https://img.shields.io/nuget/dt/Robbiblubber.Localization.Controls.Eto)](https://www.nuget.org/packages/Robbiblubber.Localization.Controls.Eto)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization.Controls.Eto/license.txt)
-
-[Website](https://robbiblubber.org/en/projects/localization/) ·
-[Repository](https://github.com/robbiblubber/Robbiblubber.Localization.NET) ·
-[Issues](https://github.com/robbiblubber/Robbiblubber.Localization.NET/issues)
-
-
-## Quick start
-
-```
-dotnet add package Robbiblubber.Localization.Controls.Eto
-dotnet add package Robbiblubber.Spellbook.Controls.Eto.Wpf
-```
-
-Use `.Gtk` or `.Mac` instead of `.Wpf` for the Eto platform of your system.
-
-```csharp
-using Robbiblubber.Localization;
-using Robbiblubber.Localization.Controls.Eto;
-
-SpellbookLocalization.Enable();      // after the Application has been created
-
-LocaleProvider provider = new(this);
-provider.SetLocaleSymbol(_ButtonSend, "sample:button.send");
-```
-
-**Contents:** [Locale provider](#locale-provider) · [Locale selector](#locale-selector) ·
-[Items and extensions](#items-and-extensions) ·
-[Spellbook dialogs, Eto texts and reading direction](#spellbook-dialogs-eto-texts-and-reading-direction) ·
-[Related packages](#related-packages)
-
-
-## Overview
+﻿# robbiblubber.org Localization Controls Library for Eto.Forms
 
 The robbiblubber.org Localization Controls Library for Eto.Forms localizes
 cross-platform Eto.Forms user interfaces with the locales and language tables
@@ -46,8 +6,16 @@ of the robbiblubber.org Localization Library. It is the Eto.Forms counterpart
 of the Windows Forms Localization Controls Library and builds on the Spellbook
 Controls Library for Eto.Forms.
 
-The application references the Spellbook platform package for its Eto platform
-(`Robbiblubber.Spellbook.Controls.Eto.Wpf`, `.Gtk` or `.Mac`).
+The library targets .NET 10. It contains no platform-dependent code; the
+application references the Spellbook platform package for its Eto platform
+(`Robbiblubber.Spellbook.Controls.Eto.Gtk` or `.Wpf`).
+
+The repository can be found at https://github.com/robbiblubber/Robbiblubber.Localization.NET.
+For general information see http://robbiblubber.org/.
+
+The robbiblubber.org Localization Controls Library for Eto.Forms is provided
+under the MIT license and may be used without restrictions under the conditions
+of this license agreement.
 
 
 ## Locale provider
@@ -138,24 +106,10 @@ dialogs follow when the locale changes, also back to left to right.
 
 The language tables have the prefix `spellbook` (`spellbook.msgbox.de.ltab`,
 `spellbook.exception.de.ltab`, `spellbook.eto.de.ltab`,
-`spellbook.editcommands.de.ltab` for the texts of `EditCommandProvider`) for
-`de`, `en`, `fr` and `id`. The build copies them to `locale` in the application
-directory, where the default source finds them; an application that sets its
-own `Locale.Sources` includes this directory. Other locales are added with
-tables with the prefix `spellbook`. Texts set explicitly in
-`ThemedMessageBoxTexts` or `ExceptionHandlerTexts` win over the localization.
-
-
-## Related packages
-
-| Package                                                                                                      | Purpose                                         |
-|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
-| [`Robbiblubber.Localization`](https://www.nuget.org/packages/Robbiblubber.Localization)                      | Locale definitions and language tables          |
-| [`Robbiblubber.Localization.Controls`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls)   | Localization of Windows Forms user interfaces   |
-| [`Robbiblubber.Localization.Controls.Eto`](https://www.nuget.org/packages/Robbiblubber.Localization.Controls.Eto) | Localization of Eto.Forms user interfaces (this package) |
-| [`Robbiblubber.Spellbook.Controls.Eto`](https://www.nuget.org/packages/Robbiblubber.Spellbook.Controls.Eto) | Eto.Forms controls                              |
-
-
-## License
-
-[MIT](https://github.com/robbiblubber/Robbiblubber.Localization.NET/blob/master/Robbiblubber.Localization.Controls.Eto/license.txt)
+`spellbook.editcommands.de.ltab` for the texts of `EditCommandProvider`,
+`spellbook.docking.de.ltab` for the menus of `DockPanel`) for
+`de`, `en`, `fr` and `id`. The build copies them to `locale` in the application directory, where
+the default source finds them; an application that sets its own
+`Locale.Sources` includes this directory. Other locales are added with tables
+with the prefix `spellbook`. Texts set explicitly in `ThemedMessageBoxTexts` or
+`ExceptionHandlerTexts` win over the localization.

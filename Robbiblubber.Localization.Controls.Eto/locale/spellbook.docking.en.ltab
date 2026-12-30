@@ -1,0 +1,29 @@
+﻿cid = lang.def;
+version = 3.0;
+
+header
+{
+    author = robbiblubber.org;
+    key = lt.spellbook.docking;
+    lang = en;
+    name = spellbook.docking.en;
+    prefixes = spellbook;
+    version = 1.0;
+}
+
+data
+{
+    docking.autohide = Auto Hide;
+    docking.close = Close;
+    docking.closeall = Close All;
+    docking.closeothers = Close Others;
+    docking.closeright = Close to the Right;
+    docking.dock = Dock;
+    docking.dockbottom = Dock Bottom;
+    docking.dockdocument = Dock as Document;
+    docking.dockleft = Dock Left;
+    docking.dockright = Dock Right;
+    docking.docktop = Dock Top;
+    docking.float = Float;
+    docking.showall = Show all tabs;
+}

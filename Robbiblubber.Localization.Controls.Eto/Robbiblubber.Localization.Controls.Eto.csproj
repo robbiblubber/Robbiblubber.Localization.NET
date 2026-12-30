@@ -15,9 +15,9 @@
     <Product>robbiblubber.org Localization Library</Product>
     <Description>The robbiblubber.org Localization Controls Library for Eto.Forms localizes cross-platform user interfaces.</Description>
     <Copyright>© 2026 robbiblubber.org</Copyright>
-    <PackageProjectUrl>https://robbiblubber.org/en/projects/localization/</PackageProjectUrl>
+    <PackageProjectUrl>https://bitbucket.org/robbiblubber/robbiblubber.localization.net/</PackageProjectUrl>
     <PackageIcon>nuget_robbiblubber.png</PackageIcon>
-    <RepositoryUrl>https://github.com/robbiblubber/Robbiblubber.Localization.NET</RepositoryUrl>
+    <RepositoryUrl>https://bitbucket.org/robbiblubber/robbiblubber.localization.net/</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>locale, localization, eto</PackageTags>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
@@ -64,7 +64,7 @@
       <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>
       <PackageCopyToOutput>True</PackageCopyToOutput>
     </None>
-    <None Update="locale\spellbook.eto.*.ltab;locale\spellbook.editcommands.*.ltab">
+    <None Update="locale\spellbook.eto.*.ltab;locale\spellbook.editcommands.*.ltab;locale\spellbook.docking.*.ltab">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Pack>True</Pack>
       <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>
