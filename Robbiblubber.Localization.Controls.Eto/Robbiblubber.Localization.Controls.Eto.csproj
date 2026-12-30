@@ -22,7 +22,7 @@
     <PackageTags>locale, localization, eto</PackageTags>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseFile>license.txt</PackageLicenseFile>
-    <Version>2.5.2</Version>
+    <Version>2.5.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -56,9 +56,9 @@
     <EmbeddedResource Include="Resources\sunk.png" />
   </ItemGroup>
 
-  <!-- The tables of the message box and the exception dialog are shared with the Windows Forms library; the tables of the Eto texts are our own. -->
+  <!-- The tables of the message box, the exception dialog and the theme selector are shared with the Windows Forms library; the tables of the Eto texts are our own. -->
   <ItemGroup>
-    <None Include="..\Robbiblubber.Localization.Controls\locale\spellbook.msgbox.*.ltab;..\Robbiblubber.Localization.Controls\locale\spellbook.exception.*.ltab" Link="locale\%(Filename)%(Extension)">
+    <None Include="..\Robbiblubber.Localization.Controls\locale\spellbook.msgbox.*.ltab;..\Robbiblubber.Localization.Controls\locale\spellbook.exception.*.ltab;..\Robbiblubber.Localization.Controls\locale\spellbook.themeselector.*.ltab" Link="locale\%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Pack>True</Pack>
       <PackagePath>contentFiles\any\any\locale\%(Filename)%(Extension)</PackagePath>

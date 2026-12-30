@@ -107,6 +107,7 @@ dialogs follow when the locale changes, also back to left to right.
 The language tables have the prefix `spellbook` (`spellbook.msgbox.de.ltab`,
 `spellbook.exception.de.ltab`, `spellbook.eto.de.ltab`,
 `spellbook.editcommands.de.ltab` for the texts of `EditCommandProvider`,
+`spellbook.themeselector.de.ltab`, and
 `spellbook.docking.de.ltab` for the menus of `DockPanel`) for
 `de`, `en`, `fr` and `id`. The build copies them to `locale` in the application directory, where
 the default source finds them; an application that sets its own
